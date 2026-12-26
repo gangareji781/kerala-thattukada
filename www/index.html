@@ -12,45 +12,49 @@ canvas{display:block;width:100%;height:100%}
 .pill{background:var(--card);border:2px solid var(--gold);border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.4);backdrop-filter:blur(6px)}
 #hud{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:10px;right:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;z-index:5;pointer-events:none}
 #hud>*{pointer-events:auto}
-#stats{padding:7px 14px;display:flex;gap:12px;align-items:center;font-weight:700;font-size:14px;flex-wrap:wrap}
-.btns{display:flex;gap:6px;flex-wrap:wrap}
+#stats{padding:6px 12px;display:flex;gap:10px;align-items:center;font-weight:700;font-size:13px;flex-wrap:wrap}
+.btns{display:flex;gap:5px;flex-wrap:wrap}
 button{font:inherit;color:var(--ink);cursor:pointer;border:none}
-.btn{background:var(--card);border:2px solid var(--gold);border-radius:10px;padding:6px 10px;font-weight:700;font-size:13px;transition:transform .1s,background .15s}
+.btn{background:var(--card);border:2px solid var(--gold);border-radius:10px;padding:6px 9px;font-weight:700;font-size:12px;transition:transform .1s}
 .btn:active{transform:scale(.95)}
-#orders{position:fixed;top:calc(54px + env(safe-area-inset-top,0px));left:10px;right:10px;display:flex;justify-content:space-between;gap:10px;z-index:4;pointer-events:none;flex-wrap:wrap}
-.ocard{pointer-events:auto;min-width:195px;max-width:255px;padding:8px 11px;cursor:pointer;transition:transform .12s,border-color .15s}
+#orders{position:fixed;top:calc(52px + env(safe-area-inset-top,0px));left:10px;right:10px;display:flex;justify-content:space-between;gap:10px;z-index:4;pointer-events:none;flex-wrap:wrap}
+.ocard{pointer-events:auto;min-width:205px;max-width:270px;padding:7px 10px;cursor:pointer;transition:transform .12s,border-color .15s}
 .ocard:hover{transform:translateY(-2px);border-color:#fff}
 .ocard.ready{border-color:#4ade80;box-shadow:0 0 16px rgba(74,222,128,.45)}
-.ocard .who{display:flex;justify-content:space-between;font-weight:700;font-size:13px;opacity:.95;margin-bottom:4px}
-.ocard .items{font-size:13px;font-weight:700;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
-.tag{background:rgba(255,255,255,.12);padding:2px 7px;border-radius:6px;font-size:12px}
+.ocard .who{display:flex;justify-content:space-between;font-weight:700;font-size:13px;opacity:.95;margin-bottom:3px}
+.ocard .items{font-size:12.5px;font-weight:700;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.tag{background:rgba(255,255,255,.12);padding:2px 6px;border-radius:6px;font-size:12px}
 .tag.done{background:rgba(46,160,67,.45);text-decoration:line-through;opacity:.7}
-.chat{margin-top:5px;padding:4px 7px;background:rgba(255,248,231,.1);border-left:3px solid var(--gold);border-radius:4px;font-size:12px;line-height:1.3}
-.chat .sub{display:block;opacity:.78;font-size:11px;margin-top:1px}
-.pbar{height:5px;background:rgba(255,255,255,.15);border-radius:3px;margin-top:5px;overflow:hidden}
+.chat{margin-top:4px;padding:3px 6px;background:rgba(255,248,231,.1);border-left:3px solid var(--gold);border-radius:4px;font-size:11.5px;line-height:1.28}
+.chat .sub{display:block;opacity:.78;font-size:10.5px;margin-top:1px}
+.pbar{height:4px;background:rgba(255,255,255,.15);border-radius:3px;margin-top:4px;overflow:hidden}
 .pfill{height:100%;background:var(--green);transition:width .2s,background .3s}
-#plateBar{position:fixed;right:12px;bottom:calc(74px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:5px;z-index:5}
-.pbtn{background:var(--card);border:2px solid rgba(242,176,30,.5);border-radius:10px;padding:6px 10px;font-size:12px;font-weight:700;text-align:left;transition:transform .1s,border-color .15s}
+#navBar{position:fixed;left:12px;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;gap:5px;align-items:center;z-index:5;flex-wrap:wrap;max-width:46vw}
+.nbtn{background:var(--card);border:2px solid var(--gold);border-radius:10px;padding:7px 10px;font-size:12px;font-weight:800}
+.nbtn.on{background:#1b6b52;border-color:#4ade80}
+#plateBar{position:fixed;right:12px;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:4px;z-index:5}
+.pbtn{background:var(--card);border:2px solid rgba(242,176,30,.5);border-radius:9px;padding:5px 9px;font-size:12px;font-weight:700;text-align:left}
 .pbtn.on{border-color:#4ade80;background:#1a6b52;box-shadow:0 0 10px rgba(74,222,128,.35)}
-#cookBar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(74px + env(safe-area-inset-bottom,0px));width:min(320px,76vw);padding:8px 12px;z-index:5;text-align:center}
-#cookBar[hidden]{display:none}
-#track{position:relative;height:16px;border-radius:8px;border:2px solid #fff;overflow:hidden;margin-top:5px;background:linear-gradient(90deg,#64748b 0% 48%,#2ea043 48% 55%,#f2b01e 55% 75%,#2ea043 75% 82%,#dc2626 82% 100%)}
-#needle{position:absolute;top:0;bottom:0;width:6px;margin-left:-3px;background:#fff;box-shadow:0 0 6px #000}
-#actionBar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;z-index:5;flex-wrap:wrap;justify-content:center;max-width:92vw}
-.actBtn{background:var(--gold);color:#14281d;font-weight:800;padding:9px 16px;border-radius:12px;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+#cookMeters{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(74px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;z-index:5;flex-wrap:wrap;justify-content:center}
+.cbox{width:min(240px,42vw);padding:6px 10px;text-align:center}
+.cbox[hidden]{display:none}
+.track{position:relative;height:14px;border-radius:7px;border:2px solid #fff;overflow:hidden;margin-top:4px;background:linear-gradient(90deg,#64748b 0% 45%,#2ea043 45% 54%,#f2b01e 54% 76%,#2ea043 76% 84%,#dc2626 84% 100%)}
+.needle{position:absolute;top:0;bottom:0;width:5px;margin-left:-2.5px;background:#fff;box-shadow:0 0 5px #000}
+#actionBar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;gap:7px;z-index:5;flex-wrap:wrap;justify-content:center;max-width:44vw}
+.actBtn{background:var(--gold);color:#14281d;font-weight:800;padding:8px 14px;border-radius:11px;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.4)}
 .actBtn.alt{background:#1b6b52;color:var(--ink);border:2px solid var(--gold)}
-#tip{position:fixed;left:50%;top:50%;transform:translate(-50%,-150%);background:rgba(0,0,0,.85);color:#fff;padding:5px 11px;border-radius:8px;font-size:13px;font-weight:600;pointer-events:none;z-index:6;white-space:nowrap;border:1px solid rgba(242,176,30,.6)}
+#tip{position:fixed;left:50%;top:50%;transform:translate(-50%,-150%);background:rgba(0,0,0,.86);color:#fff;padding:5px 11px;border-radius:8px;font-size:12.5px;font-weight:600;pointer-events:none;z-index:6;white-space:nowrap;border:1px solid rgba(242,176,30,.6)}
 #tip[hidden]{display:none}
-#pop{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);font:800 22px system-ui;color:var(--gold);text-shadow:0 3px 10px #000;pointer-events:none;opacity:0;transition:transform .9s ease-out,opacity .9s ease-out;z-index:10;text-align:center}
+#pop{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);font:800 21px system-ui;color:var(--gold);text-shadow:0 3px 10px #000;pointer-events:none;opacity:0;transition:transform .9s ease-out,opacity .9s ease-out;z-index:10;text-align:center}
 #pop.show{opacity:1;transform:translate(-50%,-120%)}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:20;padding:16px}
 .modal[hidden]{display:none}
-.box{width:min(460px,100%);padding:18px;max-height:85vh;overflow:auto}
+.box{width:min(480px,100%);padding:18px;max-height:85vh;overflow:auto}
 .box h2{margin:0 0 10px;color:var(--gold);font-size:20px}
-.srow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;background:rgba(255,255,255,.07);border:1px solid rgba(242,176,30,.4);border-radius:10px;margin-top:8px}
-.srow button{background:var(--gold);color:#14281d;font-weight:800;padding:7px 14px;border-radius:8px}
+.srow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 10px;background:rgba(255,255,255,.07);border:1px solid rgba(242,176,30,.4);border-radius:10px;margin-top:8px}
+.srow button{background:var(--gold);color:#14281d;font-weight:800;padding:7px 13px;border-radius:8px}
 .srow button:disabled{opacity:.4;cursor:default}
-.mrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 11px;border-radius:10px;margin-top:7px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15)}
+.mrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;margin-top:7px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15)}
 .mrow.done{border-color:#4ade80;background:rgba(46,160,67,.2)}
 </style>
 </head>
@@ -60,11 +64,11 @@ button{font:inherit;color:var(--ink);cursor:pointer;border:none}
     <span id="mMoney">₹100</span>
     <span id="mServed">🍽️ 0</span>
     <span id="mStars">★ 0.0</span>
-    <span id="mSnacks">🍩6 🧆6</span>
+    <span id="mStock">🍩6 🧆6 🌶️6 🫓6 🥩4 🍗4</span>
     <span id="mStreak" hidden>🔥 x1</span>
   </div>
   <div class="btns">
-    <button id="mileBtn" class="btn">🏆 0/5</button>
+    <button id="mileBtn" class="btn">🏆 0/6</button>
     <button id="shopBtn" class="btn">🛒 Shop</button>
     <button id="subBtn" class="btn">💬 EN</button>
     <button id="muteBtn" class="btn">🔊</button>
@@ -73,11 +77,26 @@ button{font:inherit;color:var(--ink);cursor:pointer;border:none}
 </div>
 
 <div id="orders"></div>
+
+<div id="navBar">
+  <button id="moveLeft" class="nbtn">◀</button>
+  <button id="jumpTea" class="nbtn">🫖 Tea & Snacks</button>
+  <button id="jumpMid" class="nbtn on">🍳 Tawa & Fry</button>
+  <button id="jumpPlates" class="nbtn">🍽️ Plates</button>
+  <button id="moveRight" class="nbtn">▶</button>
+</div>
+
 <div id="plateBar"></div>
 
-<div id="cookBar" class="pill" hidden>
-  <div id="cookLabel" style="font-weight:700;font-size:13px">Cooking…</div>
-  <div id="track"><div id="needle"></div></div>
+<div id="cookMeters">
+  <div id="cookBar" class="pill cbox" hidden>
+    <div id="cookLabel" style="font-weight:700;font-size:12px">Tawa…</div>
+    <div class="track"><div id="needle" class="needle"></div></div>
+  </div>
+  <div id="fryBar" class="pill cbox" hidden>
+    <div id="fryLabel" style="font-weight:700;font-size:12px">Frying Pan…</div>
+    <div class="track"><div id="fryNeedle" class="needle"></div></div>
+  </div>
 </div>
 
 <div id="actionBar"></div>
@@ -87,14 +106,12 @@ button{font:inherit;color:var(--ink);cursor:pointer;border:none}
 <div id="helpModal" class="modal">
   <div class="box pill">
     <h2>🍛 Kerala Thattukada</h2>
-    <p style="margin:0 0 10px;opacity:.92">Click or tap items directly on the counter!</p>
-    <ul style="margin:0 0 14px;padding-left:18px;line-height:1.55;font-size:14px">
-      <li><b>Dosa:</b> Click <b>Batter Bowl</b> → drag/swirl on <b>Tawa</b> (or click <i>Swirl</i>) → flip when Green/Gold → click an empty <b>Plate</b>.</li>
-      <li><b>Ghee & Egg Dosa:</b> While spreading or cooking a dosa, click <b>Ghee</b> (golden sheen) or <b>Eggs</b>!</li>
-      <li><b>Egg Bullseye:</b> Click <b>Eggs</b> when tawa is empty → cook until Green/Gold → click a <b>Plate</b>.</li>
-      <li><b>Chutney:</b> With a filled plate selected, click <b>Coconut</b>, <b>Tomato</b>, or <b>Chammanthi Podi</b>.</li>
-      <li><b>Tea & Snacks:</b> Click <b>Tea Kettle</b> for chai; click <b>Vada</b> or <b>Bonda</b> to put a snack on the selected empty plate.</li>
-      <li><b>Multiple Plates & Trash:</b> Switch between the 3 plates on the right; use the open <b>Trash Bin</b> to discard burnt or unwanted food.</li>
+    <p style="margin:0 0 8px;opacity:.92">Move along the wide stall with <b>A / D</b>, <b>Arrow Keys</b>, or the bottom-left <b>◀ / ▶ / Station</b> buttons!</p>
+    <ul style="margin:0 0 12px;padding-left:18px;line-height:1.5;font-size:13.5px">
+      <li><b>Tea & Snacks (Left):</b> Pour <b>Chai</b> from the kettle, or pick <b>Vada</b>, <b>Bonda</b>, or <b>Mulaku Bajji</b> onto your selected empty plate.</li>
+      <li><b>Dosa & Parotta (Center):</b> Pour <b>Batter</b> → swirl on <b>Tawa</b> → add <b>Ghee</b> / <b>Egg</b> → flip → plate. Or click <b>Parotta</b> to warm it on the tawa!</li>
+      <li><b>Beef & Chicken Fry (Center-Right):</b> Click <b>Raw Beef</b> or <b>Raw Chicken</b> to fry in the kadai. Once Green/Gold, plate it directly, pair it on a <b>Parotta</b> plate, or add it to a cooking <b>Dosa</b>!</li>
+      <li><b>Chutneys & Plates (Right):</b> Add <b>Coconut</b>, <b>Tomato</b>, or <b>Chammanthi Podi</b> to a filled plate (optional when marked <i>opt</i>). Use the open <b>Trash Bin</b> to discard mistakes.</li>
     </ul>
     <button id="playBtn" class="actBtn" style="width:100%">Start Cooking!</button>
   </div>
@@ -130,31 +147,34 @@ document.body.appendChild(R.domElement);
 
 const S = new T.Scene();
 S.background = new T.Color(0x16243b);
-S.fog = new T.Fog(0x16243b, 9, 26);
+S.fog = new T.Fog(0x16243b, 10, 28);
 
-const C = new T.PerspectiveCamera(46, 1, 0.1, 60);
+const C = new T.PerspectiveCamera(48, 1, 0.1, 65);
+let camX = 0, targetCamX = 0;
 function resize() {
   R.setSize(innerWidth, innerHeight);
   C.aspect = innerWidth / innerHeight;
-  const portrait = C.aspect < 1, narrow = C.aspect < 1.4;
-  C.fov = portrait ? 62 : narrow ? 52 : 45;
-  C.position.set(0, portrait ? 2.75 : 2.32, portrait ? 3.1 : narrow ? 2.65 : 2.35);
-  C.lookAt(0, 0.96, -0.32);
+  const portrait = C.aspect < 1, narrow = C.aspect < 1.38;
+  C.fov = portrait ? 62 : narrow ? 52 : 46;
+  C.position.set(camX, portrait ? 2.75 : 2.32, portrait ? 3.05 : narrow ? 2.68 : 2.38);
+  C.lookAt(camX, 0.96, -0.32);
   C.updateProjectionMatrix();
 }
 addEventListener('resize', resize);
 resize();
 
 // --- Lighting ---
-S.add(new T.HemisphereLight(0x8ecae6, 0x2b1d14, 0.65));
-const moon = new T.DirectionalLight(0xa8dadc, 0.45);
-moon.position.set(-4, 7, 4); moon.castShadow = true; moon.shadow.mapSize.set(1024, 1024); S.add(moon);
-const bulbLight = new T.PointLight(0xffb74d, 2.2, 8, 1.4);
-bulbLight.position.set(0, 2.18, -0.2); bulbLight.castShadow = true; S.add(bulbLight);
-const stoveGlow = new T.PointLight(0xff7b00, 0, 2.2);
-stoveGlow.position.set(0, 1.12, -0.2); S.add(stoveGlow);
+S.add(new T.HemisphereLight(0x8ecae6, 0x2b1d14, 0.7));
+const moon = new T.DirectionalLight(0xa8dadc, 0.48);
+moon.position.set(-4, 8, 4); moon.castShadow = true; moon.shadow.mapSize.set(1024, 1024); S.add(moon);
+[-1.7, 0, 1.7].forEach(lx => {
+  const b = new T.PointLight(0xffb74d, 1.55, 7, 1.4);
+  b.position.set(lx, 2.22, -0.2); S.add(b);
+});
+const stoveGlow = new T.PointLight(0xff7b00, 0, 2.2); stoveGlow.position.set(0, 1.12, -0.18); S.add(stoveGlow);
+const fryGlow = new T.PointLight(0xff6b00, 0, 2.2); fryGlow.position.set(0.84, 1.12, -0.18); S.add(fryGlow);
 
-// --- Material & Procedural Texture Helpers ---
+// --- Helpers ---
 const mat = (c, m = 0, r = 0.7, extra = {}) => new T.MeshStandardMaterial(Object.assign({ color: c, metalness: m, roughness: r }, extra));
 function makeTex(w, h, draw) {
   const c = document.createElement('canvas'); c.width = w; c.height = h;
@@ -184,16 +204,16 @@ const brass = mat(0xd49b35, 0.75, 0.3);
 const wood = mat(0x6e4325, 0.05, 0.78);
 
 // --- Street Environment ---
-const ground = addMesh(new T.PlaneGeometry(34, 24), new T.MeshStandardMaterial({ map: noiseTex('#2b2d33', ['#22242a', '#353840', '#1d1f24'], 12), roughness: 0.45, metalness: 0.1 }), 0, 0, -3);
+const ground = addMesh(new T.PlaneGeometry(38, 24), new T.MeshStandardMaterial({ map: noiseTex('#2b2d33', ['#22242a', '#353840', '#1d1f24'], 14), roughness: 0.45, metalness: 0.1 }), 0, 0, -3);
 ground.rotation.x = -Math.PI / 2;
-for (let i = -12; i <= 12; i += 2.5) box(1.2, 0.015, 0.14, 0xf2d06b, i, 0.01, -4.4);
-box(34, 0.1, 2.8, mat(0x4a4e54, 0, 0.9), 0, 0.05, -0.8);
+for (let i = -14; i <= 14; i += 2.5) box(1.2, 0.015, 0.14, 0xf2d06b, i, 0.01, -4.4);
+box(38, 0.1, 2.8, mat(0x4a4e54, 0, 0.9), 0, 0.05, -0.8);
 
 [0x8b2635, 0x1e5f74, 0x2d6a4f, 0x9c6644, 0x5e3a6e].forEach((c, i) => {
-  const x = -8 + i * 4, h = 3.2 + (i % 2) * 0.7;
-  box(3.5, h, 1.4, mat(c, 0, 0.85), x, h / 2, -7.8);
-  box(1.4, 1.1, 0.08, new T.MeshBasicMaterial({ color: 0xffd166 }), x, 1.4, -7.08);
-  box(3.2, 0.45, 0.12, mat(0x0f4c3a), x, 2.35, -7.05);
+  const x = -9 + i * 4.5, h = 3.2 + (i % 2) * 0.7;
+  box(3.8, h, 1.4, mat(c, 0, 0.85), x, h / 2, -7.8);
+  box(1.5, 1.1, 0.08, new T.MeshBasicMaterial({ color: 0xffd166 }), x, 1.4, -7.08);
+  box(3.5, 0.45, 0.12, mat(0x0f4c3a), x, 2.35, -7.05);
 });
 function palm(x, z) {
   cyl(0.08, 0.16, 4.2, mat(0x5c4033, 0, 0.95), x, 2.1, z);
@@ -203,7 +223,7 @@ function palm(x, z) {
     leaf.rotation.set(0, -a, -0.32);
   }
 }
-palm(-5.2, -4.2); palm(5.4, -4.6); palm(-8.5, -6.5); palm(8.2, -6.2);
+palm(-6.5, -4.2); palm(6.5, -4.6); palm(-9.5, -6.5); palm(9.5, -6.2);
 
 const auto = new T.Group(); S.add(auto);
 box(1.35, 0.55, 0.85, mat(0x1b7a3d, 0.2, 0.5), 0, 0.55, 0, auto);
@@ -213,24 +233,26 @@ box(0.28, 0.45, 0.7, mat(0xf4c430), 0.75, 0.55, 0, auto);
 addMesh(new T.SphereGeometry(0.08, 10, 8), new T.MeshBasicMaterial({ color: 0xfff3b0 }), 0.9, 0.55, 0, auto);
 [[-0.45, 0.44], [-0.45, -0.44], [0.8, 0]].forEach(([x, z]) => { cyl(0.2, 0.2, 0.1, darkIron, x, 0.2, z, auto, 16).rotation.x = Math.PI / 2; });
 
-// --- Thattukada Cart ---
+// --- Wide 5.4m Thattukada Cart ---
 const cart = new T.Group(); S.add(cart);
-box(3.25, 0.82, 1.15, mat(0x0f4c3a, 0.1, 0.7), 0, 0.41, -0.15, cart);
-box(3.35, 0.08, 1.26, steel, 0, 0.86, -0.15, cart);
-[[-1.55, -0.7], [1.55, -0.7], [-1.55, 0.4], [1.55, 0.4]].forEach(([x, z]) => cyl(0.025, 0.025, 1.55, steel, x, 1.65, z, cart, 12));
-box(3.55, 0.1, 1.52, mat(0xb8292f, 0.05, 0.6), 0, 2.45, -0.15, cart);
-box(3.57, 0.16, 0.04, mat(0xf2b01e), 0, 2.34, 0.59, cart);
-const signMap = makeTex(640, 128, (q, w, h) => {
+box(5.3, 0.82, 1.2, mat(0x0f4c3a, 0.1, 0.7), 0, 0.41, -0.15, cart);
+box(5.4, 0.08, 1.32, steel, 0, 0.86, -0.15, cart);
+[[-2.58, -0.72], [2.58, -0.72], [-2.58, 0.42], [2.58, 0.42], [0, -0.72]].forEach(([x, z]) => cyl(0.028, 0.028, 1.6, steel, x, 1.66, z, cart, 12));
+box(5.6, 0.1, 1.56, mat(0xb8292f, 0.05, 0.6), 0, 2.48, -0.15, cart);
+box(5.62, 0.16, 0.04, mat(0xf2b01e), 0, 2.37, 0.61, cart);
+const signMap = makeTex(768, 128, (q, w, h) => {
   q.fillStyle = '#f2b01e'; q.fillRect(0, 0, w, h);
   q.strokeStyle = '#7a1610'; q.lineWidth = 8; q.strokeRect(8, 8, w - 16, h - 16);
   q.fillStyle = '#7a1610'; q.textAlign = 'center'; q.textBaseline = 'middle';
-  q.font = 'bold 38px sans-serif'; q.fillText('കേരള തട്ടുകട · KERALA THATTUKADA', w / 2, h / 2);
+  q.font = 'bold 40px sans-serif'; q.fillText('കേരള തട്ടുകട · KERALA THATTUKADA', w / 2, h / 2);
 });
-addMesh(new T.PlaneGeometry(2.8, 0.48), new T.MeshBasicMaterial({ map: signMap, side: 2 }), 0, 2.74, -0.15, cart);
-cyl(0.01, 0.01, 0.25, darkIron, 0, 2.32, -0.2, cart, 8);
-addMesh(new T.SphereGeometry(0.06, 14, 12), new T.MeshBasicMaterial({ color: 0xffe082 }), 0, 2.18, -0.2, cart);
+addMesh(new T.PlaneGeometry(3.4, 0.5), new T.MeshBasicMaterial({ map: signMap, side: 2 }), 0, 2.78, -0.15, cart);
+[-1.7, 0, 1.7].forEach(lx => {
+  cyl(0.01, 0.01, 0.25, darkIron, lx, 2.35, -0.2, cart, 8);
+  addMesh(new T.SphereGeometry(0.06, 12, 10), new T.MeshBasicMaterial({ color: 0xffe082 }), lx, 2.22, -0.2, cart);
+});
 
-// --- Interactive Counter Stations ---
+// --- Interactive Stations ---
 const interactables = [];
 function tagObj(obj, id, label) {
   obj.userData.id = id; obj.userData.label = label;
@@ -238,17 +260,17 @@ function tagObj(obj, id, label) {
   obj.traverse(ch => { ch.userData.rootId = id; });
 }
 
-// 1. Chai Station & Snacks (Vada + Bonda) on Left
-const chaiStation = new T.Group(); chaiStation.position.set(-1.18, 0.9, -0.25); S.add(chaiStation);
-box(0.56, 0.05, 0.54, wood, 0, 0.025, 0, chaiStation);
-const kettle = new T.Group(); kettle.position.set(-0.08, 0.05, -0.06); chaiStation.add(kettle);
+// 1. LEFT WING: Tea & Snacks (x = -2.35 .. -1.45)
+const chaiStation = new T.Group(); chaiStation.position.set(-2.12, 0.9, -0.24); S.add(chaiStation);
+box(0.62, 0.05, 0.52, wood, 0, 0.025, 0, chaiStation);
+const kettle = new T.Group(); kettle.position.set(-0.1, 0.05, -0.05); chaiStation.add(kettle);
 cyl(0.14, 0.17, 0.28, brass, 0, 0.14, 0, kettle);
 cyl(0.11, 0.14, 0.04, steel, 0, 0.29, 0, kettle);
 cyl(0.018, 0.028, 0.18, brass, 0.16, 0.18, 0, kettle, 12).rotation.z = -0.85;
 tagObj(kettle, 'kettle', '🫖 Tea Kettle (Pour Chai)');
 
 const glassMat = mat(0xdff6ff, 0.1, 0.08, { transparent: true, opacity: 0.35, depthWrite: false });
-const teaGlass = new T.Group(); teaGlass.position.set(0.15, 0.05, 0.14); chaiStation.add(teaGlass);
+const teaGlass = new T.Group(); teaGlass.position.set(0.16, 0.05, 0.1); chaiStation.add(teaGlass);
 cyl(0.052, 0.04, 0.13, glassMat, 0, 0.065, 0, teaGlass, 20);
 const teaLiquid = cyl(0.046, 0.036, 0.1, mat(0xb86b2b, 0.05, 0.25), 0, 0.052, 0, teaGlass, 20);
 const teaFoam = cyl(0.046, 0.046, 0.012, mat(0xf6e3ba, 0, 0.6), 0, 0.102, 0, teaGlass, 20);
@@ -256,9 +278,9 @@ teaLiquid.visible = teaFoam.visible = false;
 tagObj(teaGlass, 'teaGlass', '☕ Chai Glass');
 const teaSteam = [0, 1, 2, 3].map(() => addMesh(new T.SphereGeometry(0.018, 8, 6), new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.35, depthWrite: false }), 0, 0.15, 0, teaGlass));
 
-// Vada & Bonda Trays beside Tea Station
+// Vada, Bonda, and Mulaku Bajji Trays
 const vadaMat = mat(0xb8621b, 0.05, 0.65);
-const vadaGroup = new T.Group(); vadaGroup.position.set(-1.32, 0.9, 0.22); S.add(vadaGroup);
+const vadaGroup = new T.Group(); vadaGroup.position.set(-2.28, 0.9, 0.24); S.add(vadaGroup);
 cyl(0.15, 0.13, 0.02, steel, 0, 0.01, 0, vadaGroup, 20);
 const vadaMeshes = [0, 1, 2, 3, 4, 5].map(i => {
   const v = addMesh(new T.TorusGeometry(0.042, 0.018, 10, 18), vadaMat, ((i % 2) - 0.5) * 0.09, 0.032 + Math.floor(i / 2) * 0.028, ((i % 3) - 1) * 0.03, vadaGroup);
@@ -267,25 +289,43 @@ const vadaMeshes = [0, 1, 2, 3, 4, 5].map(i => {
 tagObj(vadaGroup, 'vada', '🍩 Uzhunnu Vada (Pick to Plate)');
 
 const bondaMat = mat(0xc97322, 0.05, 0.7);
-const bondaGroup = new T.Group(); bondaGroup.position.set(-0.98, 0.9, 0.22); S.add(bondaGroup);
+const bondaGroup = new T.Group(); bondaGroup.position.set(-1.88, 0.9, 0.24); S.add(bondaGroup);
 cyl(0.15, 0.13, 0.02, steel, 0, 0.01, 0, bondaGroup, 20);
 const bondaMeshes = [0, 1, 2, 3, 4, 5].map(i => addMesh(new T.SphereGeometry(0.038, 12, 10), bondaMat, ((i % 3) - 1) * 0.065, 0.05 + Math.floor(i / 3) * 0.045, (i % 2 ? 0.035 : -0.035), bondaGroup));
 tagObj(bondaGroup, 'bonda', '🧆 Bonda (Pick to Plate)');
 
-// 2. Batter Bowl & Ghee Pot (Center-Left)
-const bowlGroup = new T.Group(); bowlGroup.position.set(-0.58, 0.9, 0.14); S.add(bowlGroup);
+const bajjiMat = mat(0xd97706, 0.05, 0.68);
+const bajjiGroup = new T.Group(); bajjiGroup.position.set(-1.48, 0.9, 0.24); S.add(bajjiGroup);
+cyl(0.15, 0.13, 0.02, steel, 0, 0.01, 0, bajjiGroup, 20);
+const bajjiMeshes = [0, 1, 2, 3, 4, 5].map(i => {
+  const bg = new T.Group();
+  bg.position.set(((i % 3) - 1) * 0.068, 0.045 + Math.floor(i / 3) * 0.038, (i % 2 ? 0.03 : -0.03));
+  const body = cyl(0.018, 0.024, 0.11, bajjiMat, 0, 0, 0, bg, 12); body.rotation.z = 1.25;
+  const stem = cyl(0.005, 0.007, 0.03, mat(0x2d6a4f), 0.06, 0.018, 0, bg, 8); stem.rotation.z = 1.25;
+  bajjiGroup.add(bg); return bg;
+});
+tagObj(bajjiGroup, 'bajji', '🌶️ Mulaku Bajji (Pick to Plate)');
+
+// 2. CENTER-LEFT: Batter, Ghee, and Parotta Stack
+const bowlGroup = new T.Group(); bowlGroup.position.set(-1.02, 0.9, 0.16); S.add(bowlGroup);
 cyl(0.16, 0.11, 0.15, steel, 0, 0.075, 0, bowlGroup);
 cyl(0.145, 0.145, 0.01, mat(0xf6eed6, 0, 0.5), 0, 0.145, 0, bowlGroup);
 box(0.016, 0.22, 0.016, steel, 0.06, 0.2, -0.02, bowlGroup).rotation.z = -0.45;
 tagObj(bowlGroup, 'bowl', '🥣 Batter Bowl (Pour Dosa)');
 
-const gheeGroup = new T.Group(); gheeGroup.position.set(-0.56, 0.9, -0.34); S.add(gheeGroup);
+const gheeGroup = new T.Group(); gheeGroup.position.set(-0.98, 0.9, -0.32); S.add(gheeGroup);
 cyl(0.085, 0.07, 0.11, brass, 0, 0.055, 0, gheeGroup);
 cyl(0.074, 0.074, 0.008, mat(0xffc300, 0.25, 0.12), 0, 0.108, 0, gheeGroup);
 tagObj(gheeGroup, 'ghee', '🧈 Ghee (Click during Dosa cooking)');
 
-// 3. Cast-Iron Tawa & Flame (Center)
-const tawaGroup = new T.Group(); tawaGroup.position.set(0, 0.9, -0.18); S.add(tawaGroup);
+const parottaMat = new T.MeshStandardMaterial({ map: noiseTex('#f0dcb4', ['#e0c088', '#fff5dc', '#c99c55'], 1), roughness: 0.65 });
+const parottaGroup = new T.Group(); parottaGroup.position.set(-0.56, 0.9, 0.22); S.add(parottaGroup);
+cyl(0.15, 0.13, 0.02, steel, 0, 0.01, 0, parottaGroup, 20);
+const parottaMeshes = [0, 1, 2, 3, 4, 5].map(i => cyl(0.11, 0.11, 0.014, parottaMat, 0, 0.028 + i * 0.015, 0, parottaGroup, 22));
+tagObj(parottaGroup, 'parotta', '🫓 Parotta (Heat on Tawa)');
+
+// 3. CENTER: Cast-Iron Tawa (Dosa, Egg, Bullseye, Parotta)
+const tawaGroup = new T.Group(); tawaGroup.position.set(-0.02, 0.9, -0.18); S.add(tawaGroup);
 cyl(0.38, 0.38, 0.04, darkIron, 0, 0.06, 0, tawaGroup, 36);
 const flameRing = new T.Group(); tawaGroup.add(flameRing);
 for (let i = 0; i < 16; i++) {
@@ -298,24 +338,55 @@ const dosaCv = document.createElement('canvas'); dosaCv.width = dosaCv.height = 
 const dg = dosaCv.getContext('2d'), dosaTex = new T.CanvasTexture(dosaCv);
 const dosaMesh = addMesh(new T.CircleGeometry(0.34, 44), new T.MeshStandardMaterial({ map: dosaTex, transparent: true, side: 2, roughness: 0.72 }), 0, 0.083, 0, tawaGroup);
 dosaMesh.rotation.x = -Math.PI / 2;
-
-// Golden Ghee Puddle/Sheen on Dosa
 const gheePuddle = addMesh(new T.CircleGeometry(0.17, 24), new T.MeshStandardMaterial({ color: 0xffd028, emissive: 0x553300, roughness: 0.1, metalness: 0.2, transparent: true, opacity: 0.68, depthWrite: false }), 0, 0.086, 0, tawaGroup);
 gheePuddle.rotation.x = -Math.PI / 2; gheePuddle.visible = false;
+
+const tawaParotta = cyl(0.19, 0.19, 0.018, parottaMat.clone(), 0, 0.088, 0, tawaGroup, 26);
+tawaParotta.visible = false;
 
 const eggTop = new T.Group(); eggTop.position.set(0, 0.088, 0); tawaGroup.add(eggTop);
 const eggWhite = cyl(0.18, 0.2, 0.01, mat(0xfffdf5, 0.05, 0.2, { transparent: true }), 0, 0, 0, eggTop, 24);
 const eggYolk = addMesh(new T.SphereGeometry(0.062, 18, 14), mat(0xffa600, 0.1, 0.15), 0, 0.008, 0, eggTop); eggYolk.scale.y = 0.45;
 eggTop.visible = false;
 
+const tawaMeatGroup = new T.Group(); tawaMeatGroup.position.set(0, 0.09, 0); tawaGroup.add(tawaMeatGroup);
+const beefMat = mat(0x4a1d12, 0.1, 0.4), chickenMat = mat(0xb83718, 0.1, 0.42);
+const tawaMeatPieces = [0, 1, 2, 3, 4].map(i => box(0.05, 0.025, 0.045, beefMat, Math.cos(i * 1.3) * 0.09, 0, Math.sin(i * 1.3) * 0.09, tawaMeatGroup));
+tawaMeatGroup.visible = false;
+
 const shells = new T.Group(); shells.position.set(0, 0.16, 0); tawaGroup.add(shells);
 [-1, 1].forEach(s => addMesh(new T.SphereGeometry(0.045, 10, 8, 0, Math.PI), mat(0xf5e6c8), s * 0.06, 0, 0, shells).rotation.y = s * 1.4);
 shells.visible = false;
-
 const tawaPuffs = [0, 1, 2, 3, 4, 5].map(() => addMesh(new T.SphereGeometry(0.028, 8, 6), new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.3, depthWrite: false }), 0, 0.12, 0, tawaGroup));
 
-// 4. Egg Crate & Improved Chutney Bowls (Right)
-const eggsGroup = new T.Group(); eggsGroup.position.set(0.58, 0.9, -0.4); S.add(eggsGroup);
+// 4. CENTER-RIGHT: Spacious Meat Frying Area (Fry Pan + Raw Beef + Raw Chicken)
+const fryGroup = new T.Group(); fryGroup.position.set(0.84, 0.9, -0.18); S.add(fryGroup);
+cyl(0.28, 0.24, 0.06, darkIron, 0, 0.06, 0, fryGroup, 28);
+cyl(0.25, 0.22, 0.04, mat(0x181a1d, 0.5, 0.35), 0, 0.075, 0, fryGroup, 24);
+box(0.035, 0.025, 0.22, darkIron, 0, 0.09, 0.32, fryGroup); // pan handle
+const fryFlames = new T.Group(); fryGroup.add(fryFlames);
+for (let i = 0; i < 12; i++) {
+  const a = (i / 12) * Math.PI * 2;
+  addMesh(new T.ConeGeometry(0.018, 0.06, 8), new T.MeshBasicMaterial({ color: i % 2 ? 0x3b82f6 : 0xf97316 }), Math.cos(a) * 0.22, 0.035, Math.sin(a) * 0.22, fryFlames);
+}
+const fryMeatPieces = [0, 1, 2, 3, 4, 5].map(i => box(0.055, 0.035, 0.05, beefMat.clone(), Math.cos(i * 1.05) * 0.1, 0.095, Math.sin(i * 1.05) * 0.1, fryGroup));
+fryMeatPieces.forEach(p => { p.visible = false; });
+const fryPuffs = [0, 1, 2, 3, 4].map(() => addMesh(new T.SphereGeometry(0.024, 8, 6), new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.3, depthWrite: false }), 0, 0.12, 0, fryGroup));
+tagObj(fryGroup, 'frypan', '🥘 Meat Frying Pan (Click when ready)');
+
+const rawBeefMat = mat(0x7c2020, 0.05, 0.5), rawChickMat = mat(0xd96b43, 0.05, 0.5);
+const beefBowl = new T.Group(); beefBowl.position.set(0.62, 0.9, 0.24); S.add(beefBowl);
+cyl(0.13, 0.1, 0.08, steel, 0, 0.04, 0, beefBowl, 20);
+for (let i = 0; i < 4; i++) box(0.045, 0.03, 0.045, rawBeefMat, (i % 2 - 0.5) * 0.07, 0.08, (i > 1 ? 0.035 : -0.035), beefBowl);
+tagObj(beefBowl, 'beef', '🥩 Raw Beef (Fry in Pan)');
+
+const chickBowl = new T.Group(); chickBowl.position.set(1.02, 0.9, 0.24); S.add(chickBowl);
+cyl(0.13, 0.1, 0.08, steel, 0, 0.04, 0, chickBowl, 20);
+for (let i = 0; i < 4; i++) box(0.05, 0.032, 0.045, rawChickMat, (i % 2 - 0.5) * 0.07, 0.08, (i > 1 ? 0.035 : -0.035), chickBowl);
+tagObj(chickBowl, 'chicken', '🍗 Raw Chicken (Fry in Pan)');
+
+// 5. RIGHT WING: Eggs, Chutneys, 3 Plates, Open Trash Bin
+const eggsGroup = new T.Group(); eggsGroup.position.set(1.42, 0.9, -0.4); S.add(eggsGroup);
 box(0.36, 0.04, 0.24, wood, 0, 0.02, 0, eggsGroup);
 for (let i = 0; i < 6; i++) addMesh(new T.SphereGeometry(0.04, 14, 12), mat(0xf7ebd2, 0, 0.45), ((i % 3) - 1) * 0.1, 0.07, i < 3 ? -0.055 : 0.055, eggsGroup).scale.y = 1.28;
 tagObj(eggsGroup, 'eggs', '🥚 Fresh Eggs (Bullseye / Egg Dosa)');
@@ -328,19 +399,18 @@ const CH_TEX = [
   noiseTex('#b85d19', ['#7f2d0d', '#e07a24', '#f2b01e'], 1)
 ];
 const cups = [0, 1, 2].map(i => {
-  const cg = new T.Group(); cg.position.set(0.58, 0.9, -0.06 + i * 0.22); S.add(cg);
+  const cg = new T.Group(); cg.position.set(1.42, 0.9, -0.06 + i * 0.21); S.add(cg);
   cyl(0.09, 0.068, 0.085, steel, 0, 0.042, 0, cg, 22);
   cyl(0.08, 0.08, 0.012, new T.MeshStandardMaterial({ map: CH_TEX[i], roughness: 0.45 }), 0, 0.082, 0, cg, 22);
-  if (i === 0) box(0.028, 0.005, 0.014, mat(0x2d6a4f), 0.02, 0.09, 0, cg); // curry leaf
-  if (i === 2) addMesh(new T.ConeGeometry(0.055, 0.035, 14), new T.MeshStandardMaterial({ map: CH_TEX[2], roughness: 0.7 }), 0, 0.098, 0, cg); // podi mound
+  if (i === 0) box(0.028, 0.005, 0.014, mat(0x2d6a4f), 0.02, 0.09, 0, cg);
+  if (i === 2) addMesh(new T.ConeGeometry(0.055, 0.035, 14), new T.MeshStandardMaterial({ map: CH_TEX[2], roughness: 0.7 }), 0, 0.098, 0, cg);
   tagObj(cg, 'cup' + i, CH_NAMES[i] + ' (Click to add to plate)');
   return cg;
 });
-const chutRing = addMesh(new T.TorusGeometry(0.098, 0.01, 10, 24), new T.MeshBasicMaterial({ color: 0x4ade80 }), 0.58, 0.91, -0.06);
+const chutRing = addMesh(new T.TorusGeometry(0.098, 0.01, 10, 24), new T.MeshBasicMaterial({ color: 0x4ade80 }), 1.42, 0.91, -0.06);
 chutRing.rotation.x = Math.PI / 2; chutRing.visible = false;
 
-// 5. Multiple Serving Plates (3 Banana-Leaf Steel Plates)
-const PLATE_POS = [[0.96, 0.9, 0.22], [1.28, 0.9, 0.22], [1.12, 0.9, -0.08]];
+const PLATE_POS = [[1.84, 0.9, 0.22], [2.2, 0.9, 0.22], [2.02, 0.9, -0.09]];
 const plateGroups = PLATE_POS.map(([px, py, pz], idx) => {
   const pg = new T.Group(); pg.position.set(px, py, pz); S.add(pg);
   const selRing = addMesh(new T.TorusGeometry(0.165, 0.012, 10, 28), new T.MeshBasicMaterial({ color: 0x4ade80 }), 0, 0.006, 0, pg);
@@ -349,6 +419,7 @@ const plateGroups = PLATE_POS.map(([px, py, pz], idx) => {
   cyl(0.135, 0.135, 0.005, mat(0x3a7d2c, 0.05, 0.5), 0, 0.018, 0, pg, 24);
   const pDosa = cyl(0.032, 0.032, 0.21, mat(0xd48b28, 0.1, 0.45), -0.01, 0.05, 0, pg, 18);
   pDosa.rotation.z = Math.PI / 2; pDosa.rotation.y = 0.2;
+  const pParotta = cyl(0.095, 0.095, 0.018, parottaMat, -0.015, 0.032, 0, pg, 20);
   const pGhee = addMesh(new T.SphereGeometry(0.022, 10, 8), mat(0xffd028, 0.2, 0.1), -0.01, 0.075, 0.01, pg); pGhee.scale.y = 0.35;
   const pEgg = addMesh(new T.SphereGeometry(0.024, 10, 8), mat(0xffb703), 0.04, 0.065, 0.03, pg);
   const pBull = new T.Group(); pBull.position.set(-0.015, 0.025, 0); pg.add(pBull);
@@ -356,27 +427,28 @@ const plateGroups = PLATE_POS.map(([px, py, pz], idx) => {
   addMesh(new T.SphereGeometry(0.032, 12, 10), mat(0xffa600), 0, 0.008, 0, pBull).scale.y = 0.45;
   const pVada = addMesh(new T.TorusGeometry(0.042, 0.018, 10, 18), vadaMat, -0.015, 0.036, 0, pg); pVada.rotation.x = Math.PI / 2;
   const pBonda = addMesh(new T.SphereGeometry(0.042, 12, 10), bondaMat, -0.015, 0.055, 0, pg);
-  const pChut = addMesh(new T.SphereGeometry(0.035, 12, 10), mat(0xffffff), 0.065, 0.034, 0.06, pg); pChut.scale.y = 0.45;
-  pDosa.visible = pGhee.visible = pEgg.visible = pBull.visible = pVada.visible = pBonda.visible = pChut.visible = false;
-  pg.userData.parts = { selRing, pDosa, pGhee, pEgg, pBull, pVada, pBonda, pChut };
+  const pBajji = cyl(0.018, 0.024, 0.11, bajjiMat, -0.015, 0.04, 0, pg, 12); pBajji.rotation.z = 1.3;
+  const pMeat = new T.Group(); pMeat.position.set(-0.015, 0.045, 0.01); pg.add(pMeat);
+  const pMeatPieces = [0, 1, 2].map(m => box(0.04, 0.025, 0.04, beefMat.clone(), (m - 1) * 0.038, 0, (m % 2) * 0.03, pMeat));
+  const pChut = addMesh(new T.SphereGeometry(0.035, 12, 10), mat(0xffffff), 0.068, 0.034, 0.06, pg); pChut.scale.y = 0.45;
+  [pDosa, pParotta, pGhee, pEgg, pBull, pVada, pBonda, pBajji, pMeat, pChut].forEach(x => { x.visible = false; });
+  pg.userData.parts = { selRing, pDosa, pParotta, pGhee, pEgg, pBull, pVada, pBonda, pBajji, pMeat, pMeatPieces, pChut };
   tagObj(pg, 'plate' + idx, `🍽️ Plate ${idx + 1}`);
   return pg;
 });
 
-// 6. Usable Roadside Trash Bin (Open Top, Dark Interior, Rubbish Inside)
-const trashGroup = new T.Group(); trashGroup.position.set(1.32, 0.9, -0.44); S.add(trashGroup);
-const binMat = mat(0x334155, 0.25, 0.65, { side: T.DoubleSide });
-addMesh(new T.CylinderGeometry(0.115, 0.085, 0.21, 20, 1, true), binMat, 0, 0.105, 0, trashGroup);
-cyl(0.084, 0.084, 0.01, mat(0x0f172a), 0, 0.01, 0, trashGroup, 18); // dark base
-const rim = addMesh(new T.TorusGeometry(0.115, 0.012, 8, 22), mat(0x94a3b8, 0.5, 0.4), 0, 0.21, 0, trashGroup); rim.rotation.x = Math.PI / 2;
-cyl(0.092, 0.08, 0.09, mat(0x111317, 0, 0.95), 0, 0.06, 0, trashGroup, 16); // dark interior fill
-// Rubbish inside (crumpled paper + banana leaf scrap)
+// Open Roadside Trash Bin
+const trashGroup = new T.Group(); trashGroup.position.set(2.38, 0.9, -0.4); S.add(trashGroup);
+addMesh(new T.CylinderGeometry(0.115, 0.085, 0.21, 20, 1, true), mat(0x334155, 0.25, 0.65, { side: T.DoubleSide }), 0, 0.105, 0, trashGroup);
+cyl(0.084, 0.084, 0.01, mat(0x0f172a), 0, 0.01, 0, trashGroup, 18);
+addMesh(new T.TorusGeometry(0.115, 0.012, 8, 22), mat(0x94a3b8, 0.5, 0.4), 0, 0.21, 0, trashGroup).rotation.x = Math.PI / 2;
+cyl(0.092, 0.08, 0.09, mat(0x111317, 0, 0.95), 0, 0.06, 0, trashGroup, 16);
 addMesh(new T.IcosahedronGeometry(0.036, 0), mat(0xe2e8f0, 0, 0.9), -0.03, 0.16, 0.02, trashGroup);
 addMesh(new T.IcosahedronGeometry(0.032, 0), mat(0xd6bfa3, 0, 0.9), 0.035, 0.165, -0.02, trashGroup);
-const leafScrap = box(0.07, 0.01, 0.045, mat(0x2d5a27, 0, 0.8), 0.01, 0.175, 0.03, trashGroup); leafScrap.rotation.set(0.4, 0.5, -0.3);
+box(0.07, 0.01, 0.045, mat(0x2d5a27, 0, 0.8), 0.01, 0.175, 0.03, trashGroup).rotation.set(0.4, 0.5, -0.3);
 tagObj(trashGroup, 'trash', '🗑️ Trash Bin (Discard burnt/unwanted food)');
 
-// --- 2 Interactive Customers with Expressive Faces ---
+// --- 2 Customers with Expressive Faces ---
 const NAMES = ['Arjun', 'Meera', 'Karthik', 'Lakshmi', 'Vishnu', 'Ananya'];
 const SHIRTS = [0x2563eb, 0xd97706, 0x059669, 0x9333ea, 0xdc2626, 0x0d9488];
 function drawFace(q, mood) {
@@ -400,14 +472,14 @@ function drawFace(q, mood) {
     }
   }
   q.beginPath();
-  if (mood === 'satisfied' || mood === 'smile') { q.arc(64, 78, 18, 0.15 * Math.PI, 0.85 * Math.PI); }
-  else if (mood === 'waiting') { q.arc(64, 84, 14, 0.1 * Math.PI, 0.9 * Math.PI); }
+  if (mood === 'satisfied' || mood === 'smile') q.arc(64, 78, 18, 0.15 * Math.PI, 0.85 * Math.PI);
+  else if (mood === 'waiting') q.arc(64, 84, 14, 0.1 * Math.PI, 0.9 * Math.PI);
   else if (mood === 'impatient') { q.moveTo(48, 88); q.lineTo(80, 88); }
-  else { q.arc(64, 98, 16, 1.15 * Math.PI, 1.85 * Math.PI); }
+  else q.arc(64, 98, 16, 1.15 * Math.PI, 1.85 * Math.PI);
   q.stroke();
 }
 function makeCustomer(x) {
-  const g = new T.Group(); g.position.set(x, 0, -1.15); S.add(g);
+  const g = new T.Group(); g.position.set(x, 0, -1.2); S.add(g);
   const shirtM = mat(0x2563eb);
   box(0.46, 0.68, 0.26, shirtM, 0, 1.15, 0, g);
   addMesh(new T.SphereGeometry(0.17, 18, 14), mat(0x9c6644), 0, 1.67, 0, g);
@@ -419,11 +491,11 @@ function makeCustomer(x) {
   [-0.29, 0.29].forEach(ax => box(0.11, 0.45, 0.12, shirtM, ax, 1.15, 0, g));
   return { g, shirtM, fg, fTex, lastMood: 'smile' };
 }
-const custMeshes = [makeCustomer(-0.65), makeCustomer(0.65)];
+const custMeshes = [makeCustomer(-0.85), makeCustomer(0.85)];
 tagObj(custMeshes[0].g, 'cust0', '🧑 Customer 1 (Click to Serve)');
 tagObj(custMeshes[1].g, 'cust1', '🧑 Customer 2 (Click to Serve)');
 
-// --- Sound Engine ---
+// --- Rich Web Audio Sound Engine ---
 let AC, sizzleGain, muted = false;
 function initAudio() {
   if (muted) return;
@@ -437,6 +509,14 @@ function initAudio() {
   sizzleGain = AC.createGain(); sizzleGain.gain.value = 0;
   src.connect(hp); hp.connect(sizzleGain); sizzleGain.connect(AC.destination); src.start();
 }
+function noiseBurst(dur, freq, qVal = 1.5, vol = 0.12) {
+  if (muted || !AC || AC.state === 'suspended') return;
+  const buf = AC.createBuffer(1, Math.floor(AC.sampleRate * dur), AC.sampleRate), ch = buf.getChannelData(0);
+  for (let i = 0; i < ch.length; i++) ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ch.length * 0.6));
+  const src = AC.createBufferSource(), flt = AC.createBiquadFilter(), g0 = AC.createGain();
+  src.buffer = buf; flt.type = 'bandpass'; flt.frequency.value = freq; flt.Q.value = qVal;
+  g0.gain.value = vol; src.connect(flt); flt.connect(g0); g0.connect(AC.destination); src.start();
+}
 function sfx(k) {
   if (muted || !AC || AC.state === 'suspended') return;
   const now = AC.currentTime;
@@ -448,9 +528,11 @@ function sfx(k) {
     o.connect(g0); g0.connect(AC.destination); o.start(now); o.stop(now + d);
   };
   if (k === 'click') tone(560, 280, 0.045, 'triangle', 0.11);
-  else if (k === 'pour') tone(320, 190, 0.16, 'sine', 0.1);
-  else if (k === 'crack') tone(880, 160, 0.06, 'sawtooth', 0.13);
-  else if (k === 'flip') tone(220, 480, 0.12, 'sine', 0.14);
+  else if (k === 'pour') { tone(320, 190, 0.16, 'sine', 0.1); noiseBurst(0.18, 1800, 1.2, 0.08); }
+  else if (k === 'pourTea') { tone(420, 740, 0.28, 'sine', 0.08); noiseBurst(0.32, 2400, 2.0, 0.11); }
+  else if (k === 'fry') { tone(180, 130, 0.14, 'triangle', 0.1); noiseBurst(0.35, 3600, 0.9, 0.15); }
+  else if (k === 'crack') { tone(920, 150, 0.06, 'sawtooth', 0.14); noiseBurst(0.05, 4200, 1.5, 0.12); }
+  else if (k === 'flip') { tone(220, 500, 0.12, 'sine', 0.14); noiseBurst(0.1, 1400, 1.0, 0.07); }
   else if (k === 'ding') { tone(880, 880, 0.16, 'sine', 0.12); setTimeout(() => AC && tone(1320, 1320, 0.22, 'sine', 0.1), 75); }
   else if (k === 'warn') tone(520, 520, 0.09, 'square', 0.07);
   else if (k === 'cash') { tone(660, 660, 0.11, 'triangle', 0.14); setTimeout(() => AC && tone(990, 990, 0.2, 'triangle', 0.14), 80); }
@@ -462,20 +544,20 @@ const CHAT_LINES = {
   wait: [
     ['മച്ചാനേ, നല്ല വിശപ്പുണ്ട് ട്ടോ!', 'Bro, I am really hungry!'],
     ['ചായേം ദോശേം ഇവിടുത്തെ ഹൈലൈറ്റ് അല്ലേ!', 'Tea and dosa are the highlight here!'],
-    ['ആ നെയ്യിന്റെ മണം... ഹോ, പൊളി!', 'That ghee aroma... awesome!'],
-    ['തേങ്ങാ ചട്ണി കുറച്ച് കൂടുതൽ വേണേ!', 'Give me a bit more coconut chutney!'],
-    ['ഇന്നത്തെ തിരക്ക് കണ്ടോ, സൂപ്പർ കട!', 'Look at the rush today, super stall!'],
-    ['ഉഴുന്നുവട ചൂടോടെ ഉണ്ടോ ചേട്ടാ?', 'Got hot uzhunnu vada, chetta?']
+    ['ആ ബീഫ് ഫ്രൈയുടെ മണം... ഹോ, പൊളി!', 'That beef fry aroma... awesome!'],
+    ['മുളക് ബജ്ജിയും ചായയും സൂപ്പർ കോംബോ!', 'Mulaku bajji and chai is a super combo!'],
+    ['ചൂട് പൊറോട്ടയും ചിക്കൻ ഫ്രൈയും ഉണ്ടോ?', 'Got hot parotta and chicken fry?'],
+    ['തേങ്ങാ ചട്ണി കുറച്ച് കൂടുതൽ വേണേ!', 'Give me a bit more coconut chutney!']
   ],
   impatient: [
-    ['ദോശ ഇപ്പോഴും വരുന്നേ ഉള്ളോ?', 'Is the dosa still on its way?'],
+    ['ഓർഡർ ഇപ്പോഴും വരുന്നേ ഉള്ളോ?', 'Is the order still on its way?'],
     ['വയറ് കാളുന്നുണ്ടേ, ഒന്ന് ഉഷാറാക്കൂ!', 'Stomach is growling, speed it up!'],
     ['ചേട്ടാ, ബസ്സ് ഇപ്പോൾ വരും ട്ടോ!', 'Chetta, the bus will arrive soon!']
   ],
   happy: [
     ['കിടിലൻ ടേസ്റ്റ്! വീണ്ടും വരാം.', 'Killer taste! Will come again.'],
     ['ചായ പൊളിച്ചു മച്ചാനേ!', 'The tea rocked, mate!'],
-    ['അടിപൊളി ദോശ, പക്ക സെറ്റ്!', 'Awesome dosa, totally set!']
+    ['അടിപൊളി ഫുഡ്, പക്ക സെറ്റ്!', 'Awesome food, totally set!']
   ]
 };
 let lastChatIdx = -1, showSubtitles = true;
@@ -486,23 +568,28 @@ function pickChat(pool) {
 }
 
 // --- Game State & Milestones ---
-let save = { money: 100, served: 0, stars: 0, vada: 6, bonda: 6, up: { stove: 0, tawa: 0, tea: 0, garnish: 0 }, milestones: {} };
+let save = {
+  money: 100, served: 0, stars: 0,
+  vada: 6, bonda: 6, bajji: 6, parotta: 6, beef: 4, chicken: 4,
+  up: { stove: 0, tawa: 0, tea: 0, garnish: 0 }, milestones: {}
+};
 try {
-  const p = JSON.parse(localStorage.getItem('kerala_thattukada_v2') || '{}');
+  const p = JSON.parse(localStorage.getItem('kerala_thattukada_v3') || '{}');
   Object.assign(save, p);
   save.up = Object.assign({ stove: 0, tawa: 0, tea: 0, garnish: 0 }, p.up || {});
   save.milestones = Object.assign({}, p.milestones || {});
 } catch (e) {}
-const store = () => { try { localStorage.setItem('kerala_thattukada_v2', JSON.stringify(save)); } catch (e) {} };
+const store = () => { try { localStorage.setItem('kerala_thattukada_v3', JSON.stringify(save)); } catch (e) {} };
 
 const MILESTONES = [
   ['first', '🍽️ First Service', 'Serve your first customer', 25],
-  ['eggDosa', '🥞🥚 Egg Dosa Pro', 'Serve an Egg Dosa', 30],
-  ['teaSnack', '☕🍩 Chai & Kadai', 'Serve Tea and a Vada or Bonda', 35],
-  ['streak3', '🔥 Crowd Favorite', 'Reach a 3x happy customer streak', 40],
-  ['mogul', '🛒 Stall Upgrade', 'Earn ₹200+ or buy an upgrade', 50]
+  ['bajjiChai', '🌶️☕ Bajji & Chai', 'Serve Mulaku Bajji or a snack with Tea', 35],
+  ['chutney', '🥥 Chutney Lover', 'Serve a dish with Chutney', 30],
+  ['meatFry', '🥩🍗 Fry Master', 'Serve Beef Fry or Chicken Fry (solo or combo)', 45],
+  ['parotta', '🫓 Hot Parotta', 'Heat and serve a Parotta', 35],
+  ['mogul', '🛒 Stall Mogul', 'Reach 3x streak or earn ₹250+', 50]
 ];
-let servedTeaEver = false, servedSnackEver = false;
+let servedTeaEver = false, servedBajjiEver = false;
 function unlockMilestone(id) {
   if (save.milestones[id]) return;
   const m = MILESTONES.find(x => x[0] === id); if (!m) return;
@@ -511,30 +598,42 @@ function unlockMilestone(id) {
 }
 function checkMilestones() {
   if (save.served >= 1) unlockMilestone('first');
-  if (servedTeaEver && servedSnackEver) unlockMilestone('teaSnack');
-  if (streak >= 3) unlockMilestone('streak3');
-  if (save.money >= 200 || Object.values(save.up).some(Boolean)) unlockMilestone('mogul');
+  if (servedTeaEver && servedBajjiEver) unlockMilestone('bajjiChai');
+  if (streak >= 3 || save.money >= 250 || Object.values(save.up).some(Boolean)) unlockMilestone('mogul');
 }
 
-// Tawa & Multi-Plate State
-let tawaStep = 'idle'; // idle | spread | cook1 | cook2 | bull
-let t = 0, side1 = 0, hasEgg = false, hasGhee = false, flipAnim = 0, crackAnim = 0;
+// Tawa, Fry Pan, & Multi-Plate State
+let tawaStep = 'idle'; // idle | spread | cook1 | cook2 | bull | parotta
+let t = 0, side1 = 0, hasEgg = false, hasGhee = false, tawaMeat = null, flipAnim = 0, crackAnim = 0;
 let cells = new Set(), readyDing = false, warnSec = 0;
+let fryStep = 'idle', fryType = null, fryT = 0, fryDing = false, fryWarn = 0; // idle | cooking
 let plates = [null, null, null], selPlate = 0;
 let teaReady = false, streak = 0;
 
-// Customers State
+// Specific Orders Menu
+const ORDER_TEMPLATES = [
+  () => ({ dish: 'dosa', meat: null, ghee: Math.random() < 0.5, chut: Math.random() * 3 | 0, chutOpt: Math.random() < 0.35, wantTea: Math.random() < 0.6 }),
+  () => ({ dish: 'egg', meat: null, ghee: Math.random() < 0.5, chut: Math.random() * 3 | 0, chutOpt: false, wantTea: Math.random() < 0.6 }),
+  () => ({ dish: 'dosa', meat: Math.random() < 0.5 ? 'chicken' : 'beef', ghee: false, chut: Math.random() * 3 | 0, chutOpt: false, wantTea: Math.random() < 0.5 }),
+  () => ({ dish: 'parotta', meat: Math.random() < 0.5 ? 'beef' : 'chicken', ghee: false, chut: 0, chutOpt: true, wantTea: Math.random() < 0.6 }),
+  () => ({ dish: 'parotta', meat: null, ghee: false, chut: Math.random() * 3 | 0, chutOpt: true, wantTea: true }),
+  () => ({ dish: 'bull', meat: null, ghee: false, chut: Math.random() * 3 | 0, chutOpt: true, wantTea: Math.random() < 0.5 }),
+  () => ({ dish: ['vada', 'bonda', 'bajji'][Math.random() * 3 | 0], meat: null, ghee: false, chut: Math.random() * 3 | 0, chutOpt: true, wantTea: Math.random() < 0.75 }),
+  () => ({ dish: Math.random() < 0.5 ? 'beef' : 'chicken', meat: null, ghee: false, chut: 0, chutOpt: true, wantTea: Math.random() < 0.4 })
+];
+
 const custs = [null, null];
 function spawnCustomer(idx) {
-  const dish = ['dosa', 'egg', 'bull', 'vada', 'bonda'][Math.random() * 5 | 0];
-  const wantTea = Math.random() < 0.6;
-  const chut = Math.random() * 3 | 0;
-  const ghee = (dish === 'dosa' || dish === 'egg') && Math.random() < 0.5;
-  const maxWait = 58 + Math.random() * 24;
+  const tpl = ORDER_TEMPLATES[Math.random() * ORDER_TEMPLATES.length | 0]();
+  const maxWait = 68 + Math.random() * 25;
   const cIdx = Math.random() * NAMES.length | 0;
   custMeshes[idx].shirtM.color.setHex(SHIRTS[(cIdx + idx) % SHIRTS.length]);
-  custMeshes[idx].g.position.z = -1.9;
-  custs[idx] = { name: NAMES[cIdx], dish, chut, ghee, wantTea, teaServed: false, foodServed: false, wait: 0, maxWait, bounce: 0, mood: 'smile', chat: pickChat(CHAT_LINES.wait), chatT: 0 };
+  custMeshes[idx].g.position.z = -1.95;
+  custs[idx] = Object.assign(tpl, {
+    name: NAMES[cIdx], teaServed: false, foodServed: false,
+    wait: 0, maxWait, bounce: 0, mood: 'smile',
+    chat: pickChat(CHAT_LINES.wait), chatT: 0
+  });
 }
 spawnCustomer(0); spawnCustomer(1);
 
@@ -560,20 +659,30 @@ function swirlStep() {
     const rad = 18 + (a / (Math.PI * 4)) * 78;
     paintBatter(128 + Math.cos(a) * rad, 128 + Math.sin(a) * rad, 30);
   }
-  sfx('pour'); startCook();
+  sfx('fry'); startCook();
 }
 
-// --- Core Cooking & Serving Actions ---
+// --- Core Cooking, Meat Fry, Parotta, & Serving ---
 const burnLimit = () => save.up.tawa ? 9.5 : 8.0;
-function startCook() { if (tawaStep === 'spread') { tawaStep = 'cook1'; t = 0; readyDing = false; warnSec = 0; sfx('click'); } }
+function startCook() { if (tawaStep === 'spread') { tawaStep = 'cook1'; t = 0; readyDing = false; warnSec = 0; sfx('fry'); } }
 function pourBatter() {
   if (tawaStep !== 'idle') { pop('Tawa is busy!'); return; }
   clearDosa(); drawGuide(); paintBatter(128, 128, 34);
-  tawaStep = 'spread'; hasEgg = false; hasGhee = false; t = 0; side1 = 0; sfx('pour');
+  tawaStep = 'spread'; hasEgg = false; hasGhee = false; tawaMeat = null; t = 0; side1 = 0; sfx('pour');
+}
+function startParotta() {
+  if (save.parotta <= 0) {
+    if (save.money >= 35) { save.money -= 35; save.parotta += 6; store(); sfx('cash'); pop('Restocked +6 Parotta!'); }
+    else pop('Out of Parotta! (Need ₹35)');
+    return;
+  }
+  if (tawaStep !== 'idle') { pop('Tawa is busy! Clear or plate first.'); return; }
+  tawaStep = 'parotta'; t = 0; hasEgg = false; hasGhee = false; tawaMeat = null; readyDing = false; warnSec = 0;
+  sfx('fry'); pop('🫓 Warming Parotta…');
 }
 function addEgg() {
   if (tawaStep === 'idle') {
-    tawaStep = 'bull'; t = 0; hasEgg = true; hasGhee = false; crackAnim = 1; readyDing = false; warnSec = 0; sfx('crack');
+    tawaStep = 'bull'; t = 0; hasEgg = true; hasGhee = false; tawaMeat = null; crackAnim = 1; readyDing = false; warnSec = 0; sfx('crack');
   } else if ((tawaStep === 'spread' || tawaStep === 'cook1') && !hasEgg) {
     hasEgg = true; crackAnim = 1; sfx('crack'); if (tawaStep === 'spread') startCook();
   } else pop('Cannot add egg right now!');
@@ -582,34 +691,80 @@ function addGhee() {
   if (tawaStep === 'spread' || tawaStep === 'cook1' || tawaStep === 'cook2') {
     if (hasGhee) { pop('🧈 Ghee already added!'); return; }
     hasGhee = true; sfx('pour'); pop('🧈 Ghee added!');
-  } else {
-    pop('Pour dosa batter first to add ghee!');
-  }
+  } else pop('Pour dosa batter first to add ghee!');
 }
 function flipDosa() {
   if (tawaStep !== 'cook1' || t < 1.5) return;
   side1 = t; t = 0; tawaStep = 'cook2'; flipAnim = 0.45; readyDing = false; warnSec = 0; sfx('flip');
 }
-function selectPlate(idx) {
-  selPlate = idx; sfx('click');
+function startFry(type) {
+  if (save[type] <= 0) {
+    if (save.money >= 40) { save.money -= 40; save[type] += 4; store(); sfx('cash'); pop(`Restocked +4 ${type}!`); }
+    else pop(`Out of ${type}! (Need ₹40)`);
+    return;
+  }
+  if (fryStep !== 'idle') { pop('Frying pan is busy!'); return; }
+  fryStep = 'cooking'; fryType = type; fryT = 0; fryDing = false; fryWarn = 0;
+  sfx('fry'); pop(`${type === 'beef' ? '🥩 Beef' : '🍗 Chicken'} frying…`);
 }
+function useCookedFry(targetPlateIdx = selPlate) {
+  const bl = burnLimit();
+  if (fryStep !== 'cooking') return;
+  if (fryT < 4.2) { pop('Meat not cooked yet!'); return; }
+  if (fryT > bl) { pop('Meat burnt! Discard in Trash Bin.'); return; }
+  // Option A: Add directly to a cooking dosa on tawa if requested or tawa is active?
+  const p = plates[targetPlateIdx];
+  if (p && (p.dish === 'parotta' || p.dish === 'dosa' || p.dish === 'egg') && !p.meat) {
+    save[fryType]--; store();
+    p.meat = fryType; fryStep = 'idle'; fryType = null; sfx('click');
+    pop(`Added ${p.meat} fry to Plate ${targetPlateIdx + 1}!`);
+    return;
+  }
+  if (!p) {
+    save[fryType]--; store();
+    const perf = fryT >= 5.0 && fryT <= 7.6;
+    plates[targetPlateIdx] = { dish: fryType, meat: null, ghee: false, q: 100, perf, chut: -1 };
+    fryStep = 'idle'; fryType = null; sfx('click');
+    pop(`${plates[targetPlateIdx].dish === 'beef' ? '🥩 Beef Fry' : '🍗 Chicken Fry'} on Plate ${targetPlateIdx + 1}`);
+    return;
+  }
+  pop(`Plate ${targetPlateIdx + 1} is full!`);
+}
+function addFryToDosa() {
+  const bl = burnLimit();
+  if (fryStep !== 'cooking' || fryT < 4.2 || fryT > bl) { pop('Cooked meat not ready!'); return; }
+  if (tawaStep !== 'cook1' && tawaStep !== 'cook2') { pop('Start cooking a dosa first!'); return; }
+  if (tawaMeat) { pop('Dosa already has meat!'); return; }
+  save[fryType]--; store();
+  tawaMeat = fryType; fryStep = 'idle'; fryType = null; sfx('fry');
+  pop(`Added ${tawaMeat} fry to Dosa!`);
+}
+function selectPlate(idx) { selPlate = idx; sfx('click'); }
 function plateFood(targetIdx = selPlate) {
   selPlate = targetIdx;
   if (plates[selPlate]) { pop(`Plate ${selPlate + 1} is full! Pick an empty plate.`); return; }
   const bl = burnLimit();
   if (tawaStep === 'cook2' && t >= 1.5 && !flipAnim) {
+    if (side1 > bl || t > bl) { pop('Dosa burnt! Discard in Trash Bin.'); return; }
     const cover = Math.min(1, cells.size / 130);
-    const off = v => Math.max(0, 4.8 - v, v - bl);
+    const off = v => Math.max(0, 4.5 - v, v - bl);
     const q = Math.max(0, 100 - (1 - cover) * 35 - off(side1) * 8 - off(t) * 8);
-    const perf = side1 >= 5.2 && side1 <= 7.6 && t >= 5.2 && t <= 7.6 && cover >= 0.85;
-    plates[selPlate] = { dish: hasEgg ? 'egg' : 'dosa', ghee: hasGhee, q, perf, chut: -1 };
-    tawaStep = 'idle'; clearDosa(); hasEgg = hasGhee = false; sfx('click');
+    const perf = side1 >= 5.0 && side1 <= 7.6 && t >= 5.0 && t <= 7.6 && cover >= 0.85;
+    plates[selPlate] = { dish: hasEgg ? 'egg' : 'dosa', meat: tawaMeat, ghee: hasGhee, q, perf, chut: -1 };
+    tawaStep = 'idle'; clearDosa(); hasEgg = hasGhee = false; tawaMeat = null; sfx('click');
   } else if (tawaStep === 'bull' && t >= 3.5) {
-    const off = Math.max(0, 4.8 - t, t - bl);
+    if (t > bl) { pop('Bullseye burnt! Discard in Trash Bin.'); return; }
+    const off = Math.max(0, 4.5 - t, t - bl);
     const q = Math.max(0, 100 - off * 9);
-    const perf = t >= 5.2 && t <= 7.6;
-    plates[selPlate] = { dish: 'bull', ghee: false, q, perf, chut: -1 };
+    const perf = t >= 5.0 && t <= 7.6;
+    plates[selPlate] = { dish: 'bull', meat: null, ghee: false, q, perf, chut: -1 };
     tawaStep = 'idle'; hasEgg = false; sfx('click');
+  } else if (tawaStep === 'parotta' && t >= 3.0) {
+    if (t > bl) { pop('Parotta burnt! Discard in Trash Bin.'); return; }
+    save.parotta--; store();
+    const perf = t >= 4.0 && t <= 7.0;
+    plates[selPlate] = { dish: 'parotta', meat: null, ghee: false, q: 100, perf, chut: -1 };
+    tawaStep = 'idle'; sfx('click'); pop(`🫓 Hot Parotta on Plate ${selPlate + 1}`);
   }
 }
 function pickSnack(type) {
@@ -620,17 +775,21 @@ function pickSnack(type) {
   }
   if (plates[selPlate]) { pop(`Plate ${selPlate + 1} has food! Select an empty plate.`); return; }
   save[type]--; store();
-  plates[selPlate] = { dish: type, ghee: false, q: 100, perf: false, chut: -1 };
-  sfx('click'); pop(`${type === 'vada' ? '🍩 Vada' : '🧆 Bonda'} on Plate ${selPlate + 1}`);
+  plates[selPlate] = { dish: type, meat: null, ghee: false, q: 100, perf: false, chut: -1 };
+  sfx('click');
+  pop(`${type === 'vada' ? '🍩 Vada' : type === 'bonda' ? '🧆 Bonda' : '🌶️ Mulaku Bajji'} on Plate ${selPlate + 1}`);
 }
-function pourTea() { if (!teaReady) { teaReady = true; sfx('pour'); } }
+function pourTea() { if (!teaReady) { teaReady = true; sfx('pourTea'); } }
 function setChutney(idx) {
   const p = plates[selPlate];
   if (!p) { pop(`Put food on Plate ${selPlate + 1} first!`); return; }
   p.chut = idx; sfx('pour'); pop(`${CH_NAMES[idx]} on Plate ${selPlate + 1}`);
 }
 function trashAll() {
-  if (tawaStep !== 'idle') { tawaStep = 'idle'; clearDosa(); hasEgg = hasGhee = false; sfx('click'); pop('🗑️ Tawa cleared'); }
+  const bl = burnLimit();
+  if (fryStep === 'cooking' && fryT > bl) { fryStep = 'idle'; fryType = null; sfx('click'); pop('🗑️ Burnt meat discarded'); }
+  else if (tawaStep !== 'idle') { tawaStep = 'idle'; clearDosa(); hasEgg = hasGhee = false; tawaMeat = null; sfx('click'); pop('🗑️ Tawa cleared'); }
+  else if (fryStep !== 'idle') { fryStep = 'idle'; fryType = null; sfx('click'); pop('🗑️ Fry pan cleared'); }
   else if (plates[selPlate]) { plates[selPlate] = null; sfx('click'); pop(`🗑️ Plate ${selPlate + 1} cleared`); }
   else pop('Nothing to trash!');
 }
@@ -645,8 +804,7 @@ function serveCustomer(idx) {
     c.chat = pickChat(CHAT_LINES.happy);
     const teaPay = 15 + (save.up.tea ? 10 : 0);
     save.money += teaPay; servedTeaEver = true; store(); sfx('cash');
-    pop(`☕ +₹${teaPay}!`);
-    checkMilestones();
+    pop(`☕ +₹${teaPay}!`); checkMilestones();
     if (c.foodServed) finishCustomer(idx);
     return;
   }
@@ -659,17 +817,24 @@ function serveCustomer(idx) {
   if (!c.foodServed) {
     let q = p.q;
     if (p.dish !== c.dish) q -= 45;
-    if ((c.dish === 'dosa' || c.dish === 'egg' || c.dish === 'bull') && p.chut !== c.chut) q -= 15;
+    if ((c.meat || null) !== (p.meat || null)) q -= 30;
+    if (!c.chutOpt && p.chut !== c.chut) q -= 15;
     if ((c.dish === 'dosa' || c.dish === 'egg') && c.ghee && !p.ghee) q -= 10;
-    q = Math.max(0, q - Math.max(0, c.wait - c.maxWait) * 0.6);
+    q = Math.max(0, q - Math.max(0, c.wait - c.maxWait) * 0.55);
     const stars = Math.max(1, Math.round(q / 20));
     if (stars >= 4 && q >= 35) streak++; else streak = 0;
-    const base = p.dish === 'egg' ? 45 : p.dish === 'dosa' ? 40 : p.dish === 'bull' ? 35 : 20;
-    const bonus = (p.perf ? 15 : 0) + (streak > 1 ? Math.min(25, (streak - 1) * 5) : 0) + (save.up.garnish ? 10 : 0);
+    const baseMap = { dosa: 40, egg: 45, bull: 35, parotta: 30, vada: 20, bonda: 20, bajji: 25, beef: 55, chicken: 50 };
+    const base = (baseMap[p.dish] || 30) + (p.meat ? 35 : 0);
+    const chutTip = (c.chutOpt && p.chut >= 0) ? 5 : 0;
+    const bonus = (p.perf ? 15 : 0) + (streak > 1 ? Math.min(25, (streak - 1) * 5) : 0) + (save.up.garnish ? 10 : 0) + chutTip;
     const pay = q < 30 ? 0 : Math.round(base * (0.6 + q / 250)) + bonus;
     save.money += pay; save.served++; save.stars += stars;
-    if (p.dish === 'egg' && p.dish === c.dish && pay > 0) unlockMilestone('eggDosa');
-    if (p.dish === 'vada' || p.dish === 'bonda') servedSnackEver = true;
+    if (pay > 0) {
+      if (p.dish === 'bajji' || p.dish === 'vada' || p.dish === 'bonda') servedBajjiEver = true;
+      if (p.chut >= 0) unlockMilestone('chutney');
+      if (p.dish === 'beef' || p.dish === 'chicken' || p.meat) unlockMilestone('meatFry');
+      if (p.dish === 'parotta') unlockMilestone('parotta');
+    }
     store();
     plates[selPlate] = null; c.foodServed = true; c.bounce = 0.6;
     c.mood = stars >= 4 ? 'satisfied' : stars <= 2 ? 'angry' : 'smile';
@@ -685,6 +850,7 @@ function finishCustomer(idx) { setTimeout(() => { custs[idx] = null; setTimeout(
 // --- Raycasting & Input ---
 const ray = new T.Raycaster(), ptr = new T.Vector2();
 let hovered = null, draggingSpread = false;
+const keys = {};
 function hitTest(clientX, clientY) {
   ptr.set((clientX / innerWidth) * 2 - 1, -(clientY / innerHeight) * 2 + 1);
   ray.setFromCamera(ptr, C);
@@ -706,23 +872,34 @@ function spreadAtPointer(clientX, clientY) {
 function handleClick(id) {
   initAudio();
   if (id === 'bowl') pourBatter();
+  else if (id === 'parotta') startParotta();
   else if (id === 'eggs') addEgg();
   else if (id === 'ghee') addGhee();
   else if (id === 'kettle') pourTea();
   else if (id === 'vada') pickSnack('vada');
   else if (id === 'bonda') pickSnack('bonda');
+  else if (id === 'bajji') pickSnack('bajji');
+  else if (id === 'beef') startFry('beef');
+  else if (id === 'chicken') startFry('chicken');
+  else if (id === 'frypan') useCookedFry(selPlate);
   else if (id === 'trash') trashAll();
   else if (id === 'cust0') serveCustomer(0);
   else if (id === 'cust1') serveCustomer(1);
   else if (id && id.startsWith('cup')) setChutney(Number(id.slice(3)));
   else if (id && id.startsWith('plate')) {
     const idx = Number(id.slice(5));
-    if (!plates[idx] && ((tawaStep === 'cook2' && t >= 1.5 && !flipAnim) || (tawaStep === 'bull' && t >= 3.5))) plateFood(idx);
-    else selectPlate(idx);
+    const bl = burnLimit();
+    if (fryStep === 'cooking' && fryT >= 4.2 && fryT <= bl && (!plates[idx] || ((plates[idx].dish === 'parotta' || plates[idx].dish === 'dosa' || plates[idx].dish === 'egg') && !plates[idx].meat))) {
+      selectPlate(idx); useCookedFry(idx);
+    } else if (!plates[idx] && ((tawaStep === 'cook2' && t >= 1.5 && !flipAnim) || (tawaStep === 'bull' && t >= 3.5) || (tawaStep === 'parotta' && t >= 3.0))) {
+      plateFood(idx);
+    } else selectPlate(idx);
   }
   else if (id === 'tawa') {
+    const bl = burnLimit();
     if (tawaStep === 'cook1' && t >= 1.5) flipDosa();
-    else if ((tawaStep === 'cook2' && t >= 1.5) || (tawaStep === 'bull' && t >= 3.5)) plateFood(selPlate);
+    else if ((tawaStep === 'cook1' || tawaStep === 'cook2') && !tawaMeat && fryStep === 'cooking' && fryT >= 4.2 && fryT <= bl) addFryToDosa();
+    else if ((tawaStep === 'cook2' && t >= 1.5) || (tawaStep === 'bull' && t >= 3.5) || (tawaStep === 'parotta' && t >= 3.0)) plateFood(selPlate);
   }
 }
 
@@ -742,18 +919,28 @@ cvs.onpointermove = e => {
 };
 cvs.onpointerup = cvs.onpointercancel = () => { draggingSpread = false; };
 
+addEventListener('keydown', e => { keys[e.code] = 1; });
+addEventListener('keyup', e => { keys[e.code] = 0; });
+let moveDir = 0;
+$('moveLeft').onpointerdown = () => { moveDir = -1; }; $('moveLeft').onpointerup = $('moveLeft').onpointercancel = () => { moveDir = 0; };
+$('moveRight').onpointerdown = () => { moveDir = 1; }; $('moveRight').onpointerup = $('moveRight').onpointercancel = () => { moveDir = 0; };
+$('jumpTea').onclick = () => { targetCamX = -1.65; };
+$('jumpMid').onclick = () => { targetCamX = 0; };
+$('jumpPlates').onclick = () => { targetCamX = 1.55; };
+
 // --- Modals ---
 const UPGRADES = [
-  ['stove', '🔥 Turbo Burner', '35% faster cooking on the tawa', 120],
+  ['stove', '🔥 Turbo Burner', '35% faster cooking & frying', 120],
   ['tawa', '🍳 Seasoned Cast-Iron', 'Burns at 9.5s instead of 8s', 150],
   ['tea', '🫖 Meter Chai Master', '+₹10 extra tip per chai served', 130],
   ['garnish', '🌿 Curry Leaf Garnish', '+₹10 bonus on every plated dish', 160],
-  ['snacks', '🍩 Restock Snacks', '+6 Vada & +6 Bonda', 50]
+  ['snacks', '🍩 Restock Snacks & Parotta', '+6 Vada, Bonda, Bajji & Parotta', 60],
+  ['meat', '🥩 Restock Beef & Chicken', '+4 Beef & +4 Chicken', 70]
 ];
 function renderShop() {
   const l = $('shopList'); l.textContent = '';
   UPGRADES.forEach(([k, nm, desc, cost]) => {
-    const owned = k !== 'snacks' && save.up[k];
+    const owned = k !== 'snacks' && k !== 'meat' && save.up[k];
     const row = document.createElement('div'); row.className = 'srow';
     row.innerHTML = `<div><b>${nm}</b><div style="font-size:12px;opacity:.8">${desc}</div></div>`;
     const b = document.createElement('button');
@@ -762,7 +949,9 @@ function renderShop() {
     b.onclick = () => {
       if (owned || save.money < cost) return;
       save.money -= cost;
-      if (k === 'snacks') { save.vada += 6; save.bonda += 6; } else save.up[k] = 1;
+      if (k === 'snacks') { save.vada += 6; save.bonda += 6; save.bajji += 6; save.parotta += 6; }
+      else if (k === 'meat') { save.beef += 4; save.chicken += 4; }
+      else save.up[k] = 1;
       store(); sfx('cash'); pop(nm + '!'); checkMilestones(); renderShop();
     };
     row.appendChild(b); l.appendChild(row);
@@ -788,7 +977,10 @@ $('subBtn').onclick = () => { showSubtitles = !showSubtitles; $('subBtn').textCo
 $('muteBtn').onclick = () => { muted = !muted; $('muteBtn').textContent = muted ? '🔇' : '🔊'; if (sizzleGain && muted) sizzleGain.gain.value = 0; };
 
 // --- UI Sync ---
-const DISH_LABEL = { dosa: '🥞 Dosa', egg: '🥞🥚 Egg Dosa', bull: '🍳 Bullseye', vada: '🍩 Vada', bonda: '🧆 Bonda' };
+const DISH_LABEL = {
+  dosa: '🥞 Dosa', egg: '🥞🥚 Egg Dosa', bull: '🍳 Bullseye', parotta: '🫓 Parotta',
+  vada: '🍩 Vada', bonda: '🧆 Bonda', bajji: '🌶️ Mulaku Bajji', beef: '🥩 Beef Fry', chicken: '🍗 Chicken Fry'
+};
 const CHUT_SHORT = ['🥥 Coconut', '🍅 Tomato', '🌶️ Podi'];
 const MOOD_ICON = { smile: '😊', waiting: '🙂', impatient: '😠', angry: '😡', satisfied: '🤩' };
 let lastOrderKey = '', lastActKey = '', lastPlateKey = '';
@@ -797,13 +989,16 @@ function updateUI() {
   $('mMoney').textContent = `₹${save.money}`;
   $('mServed').textContent = `🍽️ ${save.served}`;
   $('mStars').textContent = `★ ${save.served ? (save.stars / save.served).toFixed(1) : '0.0'}`;
-  $('mSnacks').textContent = `🍩${save.vada} 🧆${save.bonda}`;
+  $('mStock').textContent = `🍩${save.vada} 🧆${save.bonda} 🌶️${save.bajji} 🫓${save.parotta} 🥩${save.beef} 🍗${save.chicken}`;
   $('mStreak').hidden = streak < 2; $('mStreak').textContent = `🔥 x${streak}`;
-  const doneM = Object.keys(save.milestones).length;
-  $('mileBtn').textContent = `🏆 ${doneM}/${MILESTONES.length}`;
+  $('mileBtn').textContent = `🏆 ${Object.keys(save.milestones).length}/${MILESTONES.length}`;
 
-  // Order Cards + Malayalam Chat
-  const oKey = custs.map(c => c ? `${c.name}${c.teaServed}${c.foodServed}${c.mood}${c.chat[0]}${Math.round(c.wait)}` : 'x').join('|') + showSubtitles;
+  $('jumpTea').classList.toggle('on', targetCamX < -0.7);
+  $('jumpMid').classList.toggle('on', targetCamX >= -0.7 && targetCamX <= 0.7);
+  $('jumpPlates').classList.toggle('on', targetCamX > 0.7);
+
+  // Order Cards
+  const oKey = custs.map(c => c ? `${c.name}${c.teaServed}${c.foodServed}${c.mood}${c.chat[0]}${Math.round(c.wait)}` : 'x').join('|') + showSubtitles + selPlate;
   if (oKey !== lastOrderKey) {
     lastOrderKey = oKey;
     const boxEl = $('orders'); boxEl.textContent = '';
@@ -812,15 +1007,16 @@ function updateUI() {
       if (!c) return;
       const card = document.createElement('div');
       const canServeTea = teaReady && c.wantTea && !c.teaServed;
-      const canServeFood = activePlate && !c.foodServed && activePlate.dish === c.dish;
+      const canServeFood = activePlate && !c.foodServed && activePlate.dish === c.dish && (activePlate.meat || null) === (c.meat || null);
       card.className = 'ocard pill' + (canServeTea || canServeFood ? ' ready' : '');
       const pct = Math.max(0, Math.min(100, (1 - c.wait / c.maxWait) * 100));
       const barCol = pct > 50 ? '#2ea043' : pct > 25 ? '#f2b01e' : '#dc2626';
-      const needsChut = c.dish === 'dosa' || c.dish === 'egg' || c.dish === 'bull';
+      const meatStr = c.meat ? (c.meat === 'beef' ? ' + 🥩 Beef Fry' : ' + 🍗 Chicken Fry') : '';
+      const chutStr = c.chutOpt ? ' · (Chutney opt)' : ' · ' + CHUT_SHORT[c.chut];
       card.innerHTML = `
         <div class="who"><span>${MOOD_ICON[c.mood] || '😊'} ${c.name}</span><span>${Math.max(0, Math.ceil(c.maxWait - c.wait))}s</span></div>
         <div class="items">
-          <span class="tag ${c.foodServed ? 'done' : ''}">${DISH_LABEL[c.dish]}${c.ghee ? ' +🧈' : ''}${needsChut ? ' · ' + CHUT_SHORT[c.chut] : ''}</span>
+          <span class="tag ${c.foodServed ? 'done' : ''}">${DISH_LABEL[c.dish]}${meatStr}${c.ghee ? ' +🧈' : ''}${chutStr}</span>
           ${c.wantTea ? `<span class="tag ${c.teaServed ? 'done' : ''}">☕ Chai</span>` : ''}
         </div>
         <div class="chat">“${c.chat[0]}”${showSubtitles ? `<span class="sub">${c.chat[1]}</span>` : ''}</div>
@@ -831,26 +1027,32 @@ function updateUI() {
   }
 
   // Plate Selector Bar
-  const pKey = selPlate + '|' + plates.map(p => p ? p.dish + p.chut : '-').join(',');
+  const pKey = selPlate + '|' + plates.map(p => p ? `${p.dish}${p.meat || ''}${p.chut}` : '-').join(',');
   if (pKey !== lastPlateKey) {
     lastPlateKey = pKey;
     const pb = $('plateBar'); pb.textContent = '';
     plates.forEach((p, idx) => {
       const b = document.createElement('button');
       b.className = 'pbtn' + (idx === selPlate ? ' on' : '');
-      b.textContent = `🍽️${idx + 1} ` + (p ? DISH_LABEL[p.dish].split(' ')[0] + (p.chut >= 0 ? CHUT_SHORT[p.chut].split(' ')[0] : '') : 'Empty');
+      const meatIc = p && p.meat ? (p.meat === 'beef' ? '🥩' : '🍗') : '';
+      b.textContent = `🍽️${idx + 1} ` + (p ? DISH_LABEL[p.dish].split(' ')[0] + meatIc + (p.chut >= 0 ? CHUT_SHORT[p.chut].split(' ')[0] : '') : 'Empty');
       b.onclick = () => { initAudio(); selectPlate(idx); };
       pb.appendChild(b);
     });
   }
 
-  // Cooking Meter
-  const cooking = tawaStep === 'cook1' || tawaStep === 'cook2' || tawaStep === 'bull';
+  // Cooking & Frying Meters
+  const bl = burnLimit();
+  const cooking = tawaStep === 'cook1' || tawaStep === 'cook2' || tawaStep === 'bull' || tawaStep === 'parotta';
   $('cookBar').hidden = !cooking;
   if (cooking) {
-    const bl = burnLimit();
     $('needle').style.left = Math.min(98, (t / 10) * 100) + '%';
-    $('cookLabel').textContent = t > bl ? '🔥 BURNING! Plate or Trash!' : t >= 5.2 && t <= 7.6 ? '✨ PERFECT GOLD ZONE!' : t >= 4.8 ? '✅ Ready! Click Tawa' : (tawaStep === 'cook1' ? 'Cooking Side 1…' : tawaStep === 'cook2' ? 'Cooking Side 2…' : 'Sizzling Bullseye…');
+    $('cookLabel').textContent = t > bl ? '🔥 TAWA BURNING!' : t >= 5.0 && t <= 7.6 ? '✨ TAWA PERFECT!' : (tawaStep === 'parotta' ? (t >= 3.0 ? '✅ Parotta Warm!' : 'Warming Parotta…') : t >= 4.5 ? '✅ Tawa Ready!' : 'Cooking on Tawa…');
+  }
+  $('fryBar').hidden = fryStep !== 'cooking';
+  if (fryStep === 'cooking') {
+    $('fryNeedle').style.left = Math.min(98, (fryT / 10) * 100) + '%';
+    $('fryLabel').textContent = fryT > bl ? '🔥 MEAT BURNING!' : fryT >= 5.0 && fryT <= 7.6 ? '✨ FRY PERFECT!' : fryT >= 4.2 ? '✅ Fry Ready! Plate or add to Dosa' : `Frying ${fryType === 'beef' ? '🥩 Beef' : '🍗 Chicken'}…`;
   }
 
   // Contextual Action Buttons
@@ -863,8 +1065,12 @@ function updateUI() {
     if (t >= 1.5) acts.push(['🔄 Flip Dosa', flipDosa, false]);
     if (!hasGhee) acts.push(['🧈 Add Ghee', addGhee, true]);
     if (!hasEgg) acts.push(['🥚 Add Egg', addEgg, true]);
-  } else if ((tawaStep === 'cook2' && t >= 1.5 && !flipAnim) || (tawaStep === 'bull' && t >= 3.5)) {
-    acts.push([`🍽️ To Plate ${selPlate + 1}`, () => plateFood(selPlate), false]);
+  } else if ((tawaStep === 'cook2' && t >= 1.5 && !flipAnim) || (tawaStep === 'bull' && t >= 3.5) || (tawaStep === 'parotta' && t >= 3.0)) {
+    if (t <= bl) acts.push([`🍽️ To Plate ${selPlate + 1}`, () => plateFood(selPlate), false]);
+  }
+  if (fryStep === 'cooking' && fryT >= 4.2 && fryT <= bl) {
+    acts.push([`🥘 Plate ${fryType === 'beef' ? '🥩' : '🍗'}`, () => useCookedFry(selPlate), false]);
+    if ((tawaStep === 'cook1' || tawaStep === 'cook2') && !tawaMeat) acts.push([`+ Dosa`, addFryToDosa, true]);
   }
   const aKey = acts.map(a => a[0]).join('|');
   if (aKey !== lastActKey) {
@@ -884,13 +1090,20 @@ function updateUI() {
 let last = performance.now();
 function loop(now) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
-  auto.position.set(((now / 320) % 34) - 17, 0, -4.4);
+
+  // Smooth Left/Right Camera Movement
+  const dir = moveDir || ((keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0));
+  if (dir) targetCamX = Math.max(-1.85, Math.min(1.65, targetCamX + dir * 2.5 * dt));
+  camX += (targetCamX - camX) * Math.min(1, dt * 10);
+  C.position.x = camX;
+  C.lookAt(camX, 0.96, -0.32);
+
+  auto.position.set(((now / 320) % 36) - 18, 0, -4.4);
 
   custs.forEach((c, i) => {
     const cm = custMeshes[i], g = cm.g;
-    g.visible = !!c;
-    if (!c) return;
-    if (g.position.z < -1.12) g.position.z = Math.min(-1.12, g.position.z + dt * 1.4);
+    g.visible = !!c; if (!c) return;
+    if (g.position.z < -1.16) g.position.z = Math.min(-1.16, g.position.z + dt * 1.4);
     else {
       c.wait += dt; c.chatT += dt;
       if (!c.foodServed && c.mood !== 'satisfied') {
@@ -911,17 +1124,25 @@ function loop(now) {
     g.position.y = Math.sin(c.bounce * Math.PI * 4) * 0.08;
   });
 
-  const cooking = tawaStep === 'cook1' || tawaStep === 'cook2' || tawaStep === 'bull';
   const rate = save.up.stove ? 1.35 : 1, bl = burnLimit();
-  if (cooking) {
+  const cookingTawa = tawaStep === 'cook1' || tawaStep === 'cook2' || tawaStep === 'bull' || tawaStep === 'parotta';
+  if (cookingTawa) {
     t += dt * rate;
-    if (!readyDing && t >= 4.8) { readyDing = true; sfx('ding'); }
+    if (!readyDing && t >= 4.5) { readyDing = true; sfx('ding'); }
     if (t >= bl && Math.floor(t) > warnSec) { warnSec = Math.floor(t); sfx('warn'); }
   }
-  if (sizzleGain && !muted) sizzleGain.gain.value = cooking ? 0.11 : 0;
+  const cookingFry = fryStep === 'cooking';
+  if (cookingFry) {
+    fryT += dt * rate;
+    if (!fryDing && fryT >= 4.2) { fryDing = true; sfx('ding'); }
+    if (fryT >= bl && Math.floor(fryT) > fryWarn) { fryWarn = Math.floor(fryT); sfx('warn'); }
+  }
+  if (sizzleGain && !muted) sizzleGain.gain.value = (cookingTawa || cookingFry) ? 0.12 : 0;
 
-  flameRing.children.forEach((f, i) => { f.scale.y = cooking ? 1.1 + Math.sin(now / 70 + i) * 0.25 : 0.55; });
-  stoveGlow.intensity = cooking ? 1.4 + Math.sin(now / 80) * 0.25 : 0.4;
+  flameRing.children.forEach((f, i) => { f.scale.y = cookingTawa ? 1.1 + Math.sin(now / 70 + i) * 0.25 : 0.55; });
+  stoveGlow.intensity = cookingTawa ? 1.4 + Math.sin(now / 80) * 0.25 : 0.4;
+  fryFlames.children.forEach((f, i) => { f.scale.y = cookingFry ? 1.15 + Math.sin(now / 65 + i) * 0.25 : 0.45; });
+  fryGlow.intensity = cookingFry ? 1.35 + Math.sin(now / 75) * 0.25 : 0.25;
 
   const tone = v => new T.Color(0xffffff).lerp(new T.Color(0xd9953f), Math.min(1, v / 5.5)).lerp(new T.Color(0x2a1408), Math.max(0, Math.min(1, (v - bl) / 2.5)));
   dosaMesh.visible = tawaStep === 'spread' || tawaStep === 'cook1' || tawaStep === 'cook2';
@@ -932,19 +1153,44 @@ function loop(now) {
   dosaMesh.position.y = 0.083 + Math.sin((flipAnim / 0.45) * Math.PI) * 0.28;
   dosaMesh.rotation.x = -Math.PI / 2 + (flipAnim / 0.45) * Math.PI * 2;
 
+  tawaParotta.visible = tawaStep === 'parotta';
+  if (tawaParotta.visible) tawaParotta.material.color.copy(tone(t * 0.9));
+
+  tawaMeatGroup.visible = !!tawaMeat && dosaMesh.visible;
+  if (tawaMeat) tawaMeatPieces.forEach(p => { p.material = tawaMeat === 'beef' ? beefMat : chickenMat; });
+
   eggTop.visible = hasEgg && (tawaStep === 'cook1' || tawaStep === 'cook2' || tawaStep === 'bull');
   eggWhite.material.opacity = tawaStep === 'bull' ? Math.min(1, 0.4 + t / 5) : 0.95;
   eggWhite.material.color.setHex(t > bl ? 0x8a5a28 : 0xfffdf5);
   crackAnim = Math.max(0, crackAnim - dt * 1.8);
   shells.visible = crackAnim > 0; shells.position.y = 0.14 + crackAnim * 0.22;
 
+  // Fry Pan Pieces
+  fryMeatPieces.forEach((p, i) => {
+    p.visible = cookingFry;
+    if (cookingFry) {
+      const baseC = fryType === 'beef' ? new T.Color(0x7c2020) : new T.Color(0xd96b43);
+      const cookedC = fryType === 'beef' ? new T.Color(0x3e150c) : new T.Color(0xb83718);
+      const burntC = new T.Color(0x160a06);
+      p.material.color.copy(baseC).lerp(cookedC, Math.min(1, fryT / 4.5)).lerp(burntC, Math.max(0, Math.min(1, (fryT - bl) / 2)));
+      p.position.y = 0.095 + Math.abs(Math.sin(now / 140 + i)) * 0.012;
+    }
+  });
+
   tawaPuffs.forEach((p, i) => {
-    const f = (now / 1100 + i / 6) % 1; p.visible = cooking;
-    if (cooking) {
+    const f = (now / 1100 + i / 6) % 1; p.visible = cookingTawa;
+    if (cookingTawa) {
       p.position.set(Math.sin(f * 6 + i) * 0.15, 0.1 + f * 0.28, Math.cos(f * 5 + i) * 0.12);
-      p.scale.setScalar(0.7 + f * 1.4);
-      p.material.color.setHex(t > bl ? 0x3b3b3b : 0xffffff);
+      p.scale.setScalar(0.7 + f * 1.4); p.material.color.setHex(t > bl ? 0x3b3b3b : 0xffffff);
       p.material.opacity = (t > bl ? 0.5 : 0.28) * (1 - f);
+    }
+  });
+  fryPuffs.forEach((p, i) => {
+    const f = (now / 1000 + i / 5) % 1; p.visible = cookingFry;
+    if (cookingFry) {
+      p.position.set(Math.sin(f * 5 + i) * 0.1, 0.12 + f * 0.25, Math.cos(f * 5 + i) * 0.1);
+      p.scale.setScalar(0.6 + f * 1.3); p.material.color.setHex(fryT > bl ? 0x3b3b3b : 0xffffff);
+      p.material.opacity = (fryT > bl ? 0.5 : 0.28) * (1 - f);
     }
   });
   teaLiquid.visible = teaFoam.visible = teaReady;
@@ -955,23 +1201,32 @@ function loop(now) {
 
   vadaMeshes.forEach((m, i) => { m.visible = i < save.vada; });
   bondaMeshes.forEach((m, i) => { m.visible = i < save.bonda; });
+  bajjiMeshes.forEach((m, i) => { m.visible = i < save.bajji; });
+  parottaMeshes.forEach((m, i) => { m.visible = i < save.parotta; });
 
-  // Multi-Plate Visuals & Chutney Selection Ring
   plateGroups.forEach((pg, idx) => {
-    const p = plates[idx], { selRing, pDosa, pGhee, pEgg, pBull, pVada, pBonda, pChut } = pg.userData.parts;
+    const p = plates[idx], { selRing, pDosa, pParotta, pGhee, pEgg, pBull, pVada, pBonda, pBajji, pMeat, pMeatPieces, pChut } = pg.userData.parts;
     selRing.visible = idx === selPlate;
     pDosa.visible = !!p && (p.dish === 'dosa' || p.dish === 'egg');
+    pParotta.visible = !!p && p.dish === 'parotta';
     pGhee.visible = !!p && p.ghee && pDosa.visible;
     pEgg.visible = !!p && p.dish === 'egg';
     pBull.visible = !!p && p.dish === 'bull';
     pVada.visible = !!p && p.dish === 'vada';
     pBonda.visible = !!p && p.dish === 'bonda';
+    pBajji.visible = !!p && p.dish === 'bajji';
+    const hasMeat = !!p && (p.dish === 'beef' || p.dish === 'chicken' || !!p.meat);
+    pMeat.visible = hasMeat;
+    if (hasMeat) {
+      const mt = p.meat || p.dish;
+      pMeatPieces.forEach(mp => { mp.material = mt === 'beef' ? beefMat : chickenMat; });
+    }
     pChut.visible = !!p && p.chut >= 0;
     if (p && p.chut >= 0) pChut.material.color.setHex(CH_COLORS[p.chut]);
   });
   const activePlate = plates[selPlate];
   chutRing.visible = !!activePlate && activePlate.chut >= 0;
-  if (chutRing.visible) chutRing.position.z = -0.06 + activePlate.chut * 0.22;
+  if (chutRing.visible) chutRing.position.z = -0.06 + activePlate.chut * 0.21;
 
   interactables.forEach(o => {
     const s = hovered === o.userData.id ? 1.05 : 1.0;
