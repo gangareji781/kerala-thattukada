@@ -98,4 +98,28 @@ later();
 targetCamX = -1.65;
 frame(40);
 ok(camX < 0, 'camera moves left toward tea & snack area');
+
+// 5. Egg Dosa: runny-egg flip guard, double-flip guard, plate & serve
+custs[1] = { name: 'Karthik', dish: 'egg', meat: null, chut: 1, chutOpt: false, ghee: false, wantTea: false, teaServed: false, foodServed: false, wait: 0, maxWait: 70, bounce: 0, mood: 'smile', chat: CHAT_LINES.wait[2], chatT: 0 };
+pourBatter();
+swirlStep();
+addEgg();
+ok(hasEgg === true && eggLandAnim > 0 && eggT === 0, 'egg lands on dosa in runny state');
+t = 2.0; eggT = 0.5;
+flipDosa();
+ok(tawaStep === 'cook1', 'cannot flip before egg has set');
+eggT = 2.0; t = 5.5;
+flipDosa();
+ok(tawaStep === 'cook2' && flipAnim > 0, 'egg dosa flips with spatula once egg is set');
+flipDosa();
+ok(tawaStep === 'cook2', 'double flip is ignored');
+flipAnim = 0; t = 5.5;
+selectPlate(0);
+plateFood(0);
+ok(plates[0] && plates[0].dish === 'egg', 'egg dosa plated together');
+setChutney(1);
+const mEgg = save.money;
+serveCustomer(1);
+ok(save.money > mEgg && plates[0] === null, 'egg dosa served');
+later();
 `);

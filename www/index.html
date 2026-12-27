@@ -363,6 +363,16 @@ const dosaMesh = addMesh(new T.CircleGeometry(0.34, 44), new T.MeshStandardMater
 dosaMesh.rotation.x = -Math.PI / 2;
 const gheePuddle = addMesh(new T.CircleGeometry(0.17, 24), new T.MeshStandardMaterial({ color: 0xffd028, emissive: 0x553300, roughness: 0.1, metalness: 0.2, transparent: true, opacity: 0.68, depthWrite: false }), 0, 0.003, 0, tawaDishGroup);
 gheePuddle.rotation.x = -Math.PI / 2; gheePuddle.visible = false;
+const edgeOilRing = addMesh(new T.TorusGeometry(0.28, 0.011, 8, 36), new T.MeshStandardMaterial({ color: 0xf5c43d, emissive: 0x442800, roughness: 0.08, metalness: 0.25, transparent: true, opacity: 0.55 }), 0, 0.002, 0, tawaDishGroup);
+edgeOilRing.rotation.x = Math.PI / 2; edgeOilRing.visible = false;
+
+const spatula = new T.Group();
+box(0.11, 0.004, 0.14, steel, 0, 0, 0, spatula);
+box(0.02, 0.005, 0.12, steel, 0, 0.012, 0.12, spatula).rotation.x = -0.22;
+box(0.026, 0.02, 0.16, wood, 0, 0.032, 0.24, spatula).rotation.x = -0.22;
+spatula.position.set(-0.46, 0.09, 0.22); spatula.rotation.y = 0.35;
+tawaGroup.add(spatula);
+tagObj(spatula, 'spatula', '🍳 Spatula (Flip Dosa)');
 
 const tawaParottaMat = parottaMat.clone();
 const tawaParotta = makePorottaMesh(0.18, tawaParottaMat, tawaGroup);
@@ -708,7 +718,8 @@ function checkMilestones() {
 
 // Tawa, Fry Pan, & Multi-Plate State
 let tawaStep = 'idle'; // idle | spread | cook1 | cook2 | bull | parotta
-let t = 0, side1 = 0, hasEgg = false, hasGhee = false, tawaMeat = null, flipAnim = 0, crackAnim = 0;
+let t = 0, side1 = 0, hasEgg = false, eggT = 0, eggLandAnim = 0, pourAnim = 0, burnPatched = false;
+let hasGhee = false, tawaMeat = null, flipAnim = 0, crackAnim = 0;
 let cells = new Set(), readyDing = false, warnSec = 0;
 let fryStep = 'idle', fryType = null, fryT = 0, fryDing = false, fryWarn = 0; // idle | cooking
 let plates = [null, null, null], selPlate = 0;
@@ -768,11 +779,12 @@ function swirlStep() {
 
 // --- Core Cooking, Meat Fry, Parotta, & Serving ---
 const burnLimit = () => save.up.tawa ? 9.5 : 8.0;
-function startCook() { if (tawaStep === 'spread') { tawaStep = 'cook1'; t = 0; readyDing = false; warnSec = 0; sfx('fry'); } }
+function startCook() { if (tawaStep === 'spread') { tawaStep = 'cook1'; t = 0; readyDing = false; warnSec = 0; burnPatched = false; sfx('fry'); } }
 function pourBatter() {
   if (tawaStep !== 'idle') { pop('Tawa is busy!'); return; }
   clearDosa(); drawGuide(); paintBatter(128, 128, 34);
-  tawaStep = 'spread'; hasEgg = false; hasGhee = false; tawaMeat = null; t = 0; side1 = 0; sfx('pour');
+  tawaStep = 'spread'; hasEgg = false; eggT = 0; eggLandAnim = 0; pourAnim = 0.35; burnPatched = false;
+  hasGhee = false; tawaMeat = null; t = 0; side1 = 0; sfx('pour');
 }
 function startParotta() {
   if (save.parotta <= 0) {
@@ -781,14 +793,14 @@ function startParotta() {
     return;
   }
   if (tawaStep !== 'idle') { pop('Tawa is busy! Clear or plate first.'); return; }
-  tawaStep = 'parotta'; t = 0; hasEgg = false; hasGhee = false; tawaMeat = null; readyDing = false; warnSec = 0;
+  tawaStep = 'parotta'; t = 0; hasEgg = false; eggT = 0; hasGhee = false; tawaMeat = null; readyDing = false; warnSec = 0;
   sfx('fry'); pop('🫓 Warming Parotta…');
 }
 function addEgg() {
   if (tawaStep === 'idle') {
-    tawaStep = 'bull'; t = 0; hasEgg = true; hasGhee = false; tawaMeat = null; crackAnim = 1; readyDing = false; warnSec = 0; sfx('crack');
+    tawaStep = 'bull'; t = 0; hasEgg = true; eggT = 0; eggLandAnim = 0.45; hasGhee = false; tawaMeat = null; crackAnim = 1; readyDing = false; warnSec = 0; sfx('crack');
   } else if ((tawaStep === 'spread' || tawaStep === 'cook1') && !hasEgg) {
-    hasEgg = true; crackAnim = 1; sfx('crack'); if (tawaStep === 'spread') startCook();
+    hasEgg = true; eggT = 0; eggLandAnim = 0.45; crackAnim = 1; sfx('crack'); if (tawaStep === 'spread') startCook();
   } else pop('Cannot add egg right now!');
 }
 function addGhee() {
@@ -798,8 +810,10 @@ function addGhee() {
   } else pop('Pour dosa batter first to add ghee!');
 }
 function flipDosa() {
-  if (tawaStep !== 'cook1' || t < 1.5) return;
-  side1 = t; t = 0; tawaStep = 'cook2'; flipAnim = 0.45; readyDing = false; warnSec = 0; sfx('flip');
+  if (tawaStep !== 'cook1' || flipAnim > 0) return;
+  if (t < 1.5) { pop('Undercooked! Wait for the edge to lift.'); return; }
+  if (hasEgg && eggT < 1.5) { pop('🥚 Egg is still runny! Let it set.'); return; }
+  side1 = t; t = 0; tawaStep = 'cook2'; flipAnim = 0.65; readyDing = false; warnSec = 0; sfx('flip');
 }
 function startFry(type) {
   if (save[type] <= 0) {
@@ -999,6 +1013,7 @@ function handleClick(id) {
       plateFood(idx);
     } else selectPlate(idx);
   }
+  else if (id === 'spatula') flipDosa();
   else if (id === 'tawa') {
     const bl = burnLimit();
     if (tawaStep === 'cook1' && t >= 1.5) flipDosa();
@@ -1151,7 +1166,8 @@ function updateUI() {
   $('cookBar').hidden = !cooking;
   if (cooking) {
     $('needle').style.left = Math.min(98, (t / 10) * 100) + '%';
-    $('cookLabel').textContent = t > bl ? '🔥 TAWA BURNING!' : t >= 5.0 && t <= 7.6 ? '✨ TAWA PERFECT!' : (tawaStep === 'parotta' ? (t >= 3.0 ? '✅ Parotta Warm!' : 'Warming Parotta…') : t >= 4.5 ? '✅ Tawa Ready!' : 'Cooking on Tawa…');
+    const eggWait = hasEgg && tawaStep === 'cook1' && eggT < 1.5;
+    $('cookLabel').textContent = t > bl ? '🔥 TAWA BURNING!' : eggWait ? '🥚 Egg setting…' : t >= 5.0 && t <= 7.6 ? '✨ TAWA PERFECT!' : (tawaStep === 'parotta' ? (t >= 3.0 ? '✅ Parotta Warm!' : 'Warming Parotta…') : t >= 4.5 ? '✅ Ready to Flip / Plate!' : 'Undercooked…');
   }
   $('fryBar').hidden = fryStep !== 'cooking';
   if (fryStep === 'cooking') {
@@ -1193,7 +1209,7 @@ function updateUI() {
 // --- Main Loop ---
 let last = performance.now();
 function loop(now) {
-  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  const dt = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now;
 
   // Smooth Left/Right Camera Movement
   const dir = moveDir || ((keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0));
@@ -1232,7 +1248,17 @@ function loop(now) {
   const cookingTawa = tawaStep === 'cook1' || tawaStep === 'cook2' || tawaStep === 'bull' || tawaStep === 'parotta';
   if (cookingTawa) {
     t += dt * rate;
+    if (hasEgg && (tawaStep === 'cook1' || tawaStep === 'bull')) eggT += dt * rate;
     if (!readyDing && t >= 4.5) { readyDing = true; sfx('ding'); }
+    if (t >= bl && !burnPatched && (tawaStep === 'cook1' || tawaStep === 'cook2')) {
+      burnPatched = true;
+      for (let i = 0; i < 18; i++) {
+        dg.fillStyle = 'rgba(42,18,6,0.55)';
+        const a = Math.random() * 6.28, d = Math.random() * 95;
+        dg.beginPath(); dg.arc(128 + Math.cos(a) * d, 128 + Math.sin(a) * d, 5 + Math.random() * 11, 0, 7); dg.fill();
+      }
+      dosaTex.needsUpdate = true;
+    }
     if (t >= bl && Math.floor(t) > warnSec) { warnSec = Math.floor(t); sfx('warn'); }
   }
   const cookingFry = fryStep === 'cooking';
@@ -1252,15 +1278,43 @@ function loop(now) {
   dosaMesh.visible = tawaStep === 'spread' || tawaStep === 'cook1' || tawaStep === 'cook2';
   dosaMesh.material.color.copy(tawaStep === 'cook1' ? tone(t) : tawaStep === 'cook2' ? tone(Math.max(side1, t * 0.7)) : tone(0));
   dosaMesh.material.roughness = hasGhee ? 0.18 : 0.68;
+  pourAnim = Math.max(0, pourAnim - dt);
+  dosaMesh.scale.setScalar(pourAnim > 0 ? 0.35 + 0.65 * (1 - pourAnim / 0.35) : 1);
   gheePuddle.visible = hasGhee && dosaMesh.visible;
+  edgeOilRing.visible = dosaMesh.visible && (hasGhee || ((tawaStep === 'cook1' || tawaStep === 'cook2') && t > 1));
+  if (edgeOilRing.visible) edgeOilRing.material.opacity = (hasGhee ? 0.65 : 0.38) + Math.sin(now / 90) * 0.1;
+
   flipAnim = Math.max(0, flipAnim - dt);
   if (flipAnim > 0) {
-    const u = 1 - (flipAnim / 0.45);
-    tawaDishGroup.position.y = 0.083 + Math.sin(u * Math.PI) * 0.30;
-    tawaDishGroup.rotation.x = u * Math.PI;
+    const u = 1 - (flipAnim / 0.65);
+    if (u < 0.28) {
+      const p0 = u / 0.28;
+      spatula.position.set(-0.46 + p0 * 0.46, 0.088, 0.22 - p0 * 0.08);
+      spatula.rotation.set(-p0 * 0.08, 0.35 * (1 - p0), 0);
+      tawaDishGroup.position.y = 0.083 + p0 * 0.025;
+      tawaDishGroup.rotation.x = -p0 * 0.16;
+      tawaDishGroup.scale.z = 1;
+    } else if (u < 0.78) {
+      const p1 = (u - 0.28) / 0.5;
+      spatula.position.set(0, 0.088 + Math.sin(p1 * Math.PI) * 0.22, 0.14 - p1 * 0.06);
+      spatula.rotation.set(-0.15 - p1 * 1.4, 0, 0);
+      tawaDishGroup.position.y = 0.108 + Math.sin(p1 * Math.PI) * 0.28;
+      tawaDishGroup.rotation.x = -0.16 + p1 * (Math.PI + 0.16);
+      tawaDishGroup.scale.z = 1 - 0.26 * Math.sin(p1 * Math.PI);
+    } else {
+      const p2 = (u - 0.78) / 0.22;
+      spatula.position.set(-p2 * 0.46, 0.09, 0.08 + p2 * 0.14);
+      spatula.rotation.set(-0.15 * (1 - p2), p2 * 0.35, 0);
+      tawaDishGroup.position.y = 0.086;
+      tawaDishGroup.rotation.x = Math.PI;
+      tawaDishGroup.scale.z = 1;
+    }
   } else {
-    tawaDishGroup.position.y = tawaStep === 'cook2' ? 0.086 : 0.083;
-    tawaDishGroup.rotation.x = tawaStep === 'cook2' ? Math.PI : 0;
+    spatula.position.set(-0.46, 0.09, 0.22); spatula.rotation.set(0, 0.35, 0);
+    tawaDishGroup.scale.z = 1;
+    const readyLift = tawaStep === 'cook1' && t >= 4.5 && (!hasEgg || eggT >= 1.5);
+    tawaDishGroup.position.y = tawaStep === 'cook2' ? 0.086 : readyLift ? 0.091 : 0.083;
+    tawaDishGroup.rotation.x = tawaStep === 'cook2' ? Math.PI : readyLift ? -0.055 : 0;
   }
 
   tawaParotta.visible = tawaStep === 'parotta';
@@ -1269,8 +1323,18 @@ function loop(now) {
   tawaMeatGroup.visible = !!tawaMeat && dosaMesh.visible;
   if (tawaMeat) tawaMeatPieces.forEach(p => { p.material = tawaMeat === 'beef' ? beefMat : chickenMat; });
 
+  eggLandAnim = Math.max(0, eggLandAnim - dt);
   eggTop.visible = hasEgg && (tawaStep === 'cook1' || tawaStep === 'cook2' || tawaStep === 'bull');
-  eggWhite.material.opacity = tawaStep === 'bull' ? Math.min(1, 0.45 + t / 4.5) : 0.96;
+  if (eggLandAnim > 0) {
+    const eu = 1 - (eggLandAnim / 0.45);
+    eggTop.position.y = eu < 0.35 ? 0.12 * (1 - eu / 0.35) + 0.005 : 0.005;
+    eggWhite.scale.setScalar(0.32 + 0.68 * eu);
+  } else {
+    eggTop.position.y = 0.005; eggWhite.scale.setScalar(1);
+  }
+  const setFrac = Math.min(1, eggT / 1.5);
+  eggWhite.material.opacity = tawaStep === 'bull' ? Math.min(1, 0.42 + t / 4.2) : 0.55 + 0.41 * setFrac;
+  eggWhite.material.roughness = 0.06 + 0.26 * setFrac;
   eggWhite.material.color.setHex(t > bl ? 0x8a5a28 : 0xfffdf5);
   crackAnim = Math.max(0, crackAnim - dt * 1.8);
   shells.visible = crackAnim > 0; shells.position.y = 0.14 + crackAnim * 0.22;
