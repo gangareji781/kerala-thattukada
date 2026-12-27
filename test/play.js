@@ -56,14 +56,28 @@ serveCustomer(0);
 ok(save.money > m0 && save.milestones.first === 1 && save.milestones.meatFry === 1 && save.milestones.chutney === 1, 'chicken dosa served & milestones unlocked');
 later();
 
-// 2. Parotta + Beef Fry combo on Plate 2
+// 2. Parotta (both sides + 3 counter slaps) + Beef Fry combo on Plate 2
 custs[1] = { name: 'Meera', dish: 'parotta', meat: 'beef', chut: 0, chutOpt: true, ghee: false, wantTea: false, teaServed: false, foodServed: false, wait: 0, maxWait: 70, bounce: 0, mood: 'smile', chat: CHAT_LINES.wait[1], chatT: 0 };
 const pStock0 = save.parotta, bStock0 = save.beef;
 startParotta();
-ok(tawaStep === 'parotta' && save.parotta === pStock0, 'parotta warming without premature stock deduction');
-t = 4.5;
+ok(tawaStep === 'parotta1' && save.parotta === pStock0, 'parotta side 1 cooking without premature stock deduction');
+slapPorotta();
+ok(slapCount === 0 && beatStep === 'idle', 'cannot slap porotta while still on tawa');
+t = 3.5;
 plateFood(1);
-ok(plates[1] && plates[1].dish === 'parotta' && save.parotta === pStock0 - 1, 'warmed parotta plated on Plate 2');
+ok(plates[1] === null && tawaStep === 'parotta1', 'cannot plate porotta after only one side');
+flipParotta();
+ok(tawaStep === 'parotta2' && flipAnim > 0, 'porotta flipped with spatula to side 2');
+flipAnim = 0; t = 3.5;
+moveParottaToCounter();
+ok(tawaStep === 'idle' && beatStep === 'ready' && slapCount === 0, 'cooked porotta moved to counter for beating');
+plateBeatenPorotta(1);
+ok(plates[1] === null && beatStep === 'ready', 'cannot plate porotta before 3 slaps');
+slapPorotta(); ok(slapCount === 1 && beatStep === 'ready', 'slap 1 loosens layers');
+slapPorotta(); ok(slapCount === 2 && beatStep === 'ready', 'slap 2 loosens layers');
+slapPorotta(); ok(slapCount === 3 && beatStep === 'done', 'slap 3 finishes flaky porotta');
+plateBeatenPorotta(1);
+ok(plates[1] && plates[1].dish === 'parotta' && save.parotta === pStock0 - 1, 'flaky beaten parotta plated on Plate 2');
 
 startFry('beef');
 fryT = 10.5;

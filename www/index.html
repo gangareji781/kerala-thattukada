@@ -334,11 +334,13 @@ const parottaMat = new T.MeshStandardMaterial({ map: porottaTex, roughness: 0.36
 function makePorottaMesh(rad, matRef, p) {
   const pg = new T.Group();
   cyl(rad, rad * 0.96, 0.014, matRef, 0, 0, 0, pg, 24);
-  const r1 = addMesh(new T.TorusGeometry(rad * 0.56, rad * 0.12, 8, 22), matRef, 0, 0.008, 0, pg); r1.rotation.x = Math.PI / 2;
-  const r2 = addMesh(new T.TorusGeometry(rad * 0.26, rad * 0.1, 8, 18), matRef, 0.005, 0.011, -0.004, pg); r2.rotation.x = Math.PI / 2;
+  const r1 = addMesh(new T.TorusGeometry(rad * 0.58, rad * 0.12, 8, 22), matRef, 0, 0.008, 0, pg); r1.rotation.x = Math.PI / 2;
+  const r2 = addMesh(new T.TorusGeometry(rad * 0.28, rad * 0.1, 8, 18), matRef, 0.005, 0.011, -0.004, pg); r2.rotation.x = Math.PI / 2;
+  const r3 = addMesh(new T.TorusGeometry(rad * 0.84, rad * 0.09, 8, 24), matRef, -0.004, 0.006, 0.004, pg); r3.rotation.x = Math.PI / 2;
+  pg.userData.rings = [r1, r2, r3];
   p.add(pg); return pg;
 }
-const parottaGroup = new T.Group(); parottaGroup.position.set(-0.56, 0.9, 0.22); S.add(parottaGroup);
+const parottaGroup = new T.Group(); parottaGroup.position.set(-0.72, 0.9, 0.24); S.add(parottaGroup);
 cyl(0.15, 0.13, 0.02, steel, 0, 0.01, 0, parottaGroup, 20);
 const parottaMeshes = [0, 1, 2, 3, 4, 5].map(i => {
   const pm = makePorottaMesh(0.11, parottaMat, parottaGroup);
@@ -375,9 +377,21 @@ tawaGroup.add(spatula);
 tagObj(spatula, 'spatula', '🍳 Spatula (Flip Dosa)');
 
 const tawaParottaMat = parottaMat.clone();
-const tawaParotta = makePorottaMesh(0.18, tawaParottaMat, tawaGroup);
-tawaParotta.position.set(0, 0.088, 0);
+const tawaParotta = makePorottaMesh(0.18, tawaParottaMat, tawaDishGroup);
+tawaParotta.position.set(0, 0.005, 0);
 tawaParotta.visible = false;
+
+// Beating Board & 3D Slapping Hands beside Tawa
+const beatBoard = new T.Group(); beatBoard.position.set(-0.50, 0.9, 0.02); S.add(beatBoard);
+box(0.36, 0.03, 0.34, wood, 0, 0.015, 0, beatBoard);
+const beatParottaMat = parottaMat.clone();
+const beatParotta = makePorottaMesh(0.15, beatParottaMat, beatBoard);
+beatParotta.position.set(0, 0.038, 0); beatParotta.visible = false;
+const handMat = mat(0xa86e48, 0.05, 0.65);
+const slapLeft = box(0.08, 0.024, 0.12, handMat, -0.24, 0.14, 0, beatBoard);
+const slapRight = box(0.08, 0.024, 0.12, handMat, 0.24, 0.14, 0, beatBoard);
+slapLeft.visible = slapRight.visible = false;
+tagObj(beatBoard, 'beat', '👏 Porotta Beating Spot (Slap 3x)');
 
 const eggWhiteTex = makeTex(256, 256, (q, w, h) => {
   q.clearRect(0, 0, w, h);
@@ -647,6 +661,7 @@ function sfx(k) {
   else if (k === 'fry') { tone(180, 130, 0.14, 'triangle', 0.1); noiseBurst(0.35, 3600, 0.9, 0.15); }
   else if (k === 'crack') { tone(920, 150, 0.06, 'sawtooth', 0.14); noiseBurst(0.05, 4200, 1.5, 0.12); }
   else if (k === 'flip') { tone(220, 500, 0.12, 'sine', 0.14); noiseBurst(0.1, 1400, 1.0, 0.07); }
+  else if (k === 'slap') { tone(165, 68, 0.085, 'sine', 0.18); noiseBurst(0.085, 950, 0.8, 0.18); }
   else if (k === 'ding') { tone(880, 880, 0.16, 'sine', 0.12); setTimeout(() => AC && tone(1320, 1320, 0.22, 'sine', 0.1), 75); }
   else if (k === 'warn') tone(520, 520, 0.09, 'square', 0.07);
   else if (k === 'cash') { tone(660, 660, 0.11, 'triangle', 0.14); setTimeout(() => AC && tone(990, 990, 0.2, 'triangle', 0.14), 80); }
@@ -717,9 +732,10 @@ function checkMilestones() {
 }
 
 // Tawa, Fry Pan, & Multi-Plate State
-let tawaStep = 'idle'; // idle | spread | cook1 | cook2 | bull | parotta
+let tawaStep = 'idle'; // idle | spread | cook1 | cook2 | bull | parotta1 | parotta2
 let t = 0, side1 = 0, hasEgg = false, eggT = 0, eggLandAnim = 0, pourAnim = 0, burnPatched = false;
 let hasGhee = false, tawaMeat = null, flipAnim = 0, crackAnim = 0;
+let beatStep = 'idle', slapCount = 0, slapAnim = 0, beatQ = 100, beatPerf = false; // idle | ready | done
 let cells = new Set(), readyDing = false, warnSec = 0;
 let fryStep = 'idle', fryType = null, fryT = 0, fryDing = false, fryWarn = 0; // idle | cooking
 let plates = [null, null, null], selPlate = 0;
@@ -793,8 +809,52 @@ function startParotta() {
     return;
   }
   if (tawaStep !== 'idle') { pop('Tawa is busy! Clear or plate first.'); return; }
-  tawaStep = 'parotta'; t = 0; hasEgg = false; eggT = 0; hasGhee = false; tawaMeat = null; readyDing = false; warnSec = 0;
-  sfx('fry'); pop('🫓 Warming Parotta…');
+  tawaStep = 'parotta1'; t = 0; side1 = 0; hasEgg = false; eggT = 0; hasGhee = false; tawaMeat = null; readyDing = false; warnSec = 0;
+  sfx('fry'); pop('🫓 Cooking Porotta side 1…');
+}
+function flipParotta() {
+  if (tawaStep !== 'parotta1' || flipAnim > 0) return;
+  if (t < 2.2) { pop('Porotta side 1 undercooked! Wait a moment.'); return; }
+  side1 = t; t = 0; tawaStep = 'parotta2'; flipAnim = 0.65; readyDing = false; warnSec = 0; sfx('flip');
+  pop('🔄 Cooking Porotta side 2…');
+}
+function moveParottaToCounter() {
+  const bl = burnLimit();
+  if (tawaStep !== 'parotta2' || flipAnim > 0) return;
+  if (t < 2.2) { pop('Cook side 2 a bit more!'); return; }
+  if (t > bl || side1 > bl) { pop('Parotta burnt! Discard in Trash Bin.'); return; }
+  if (beatStep !== 'idle') { pop('Finish or plate the porotta on the counter first!'); return; }
+  const off = v => Math.max(0, 3.0 - v, v - bl);
+  beatQ = Math.max(40, 100 - off(side1) * 7 - off(t) * 7);
+  beatPerf = side1 >= 3.2 && side1 <= 6.8 && t >= 3.2 && t <= 6.8;
+  beatStep = 'ready'; slapCount = 0; slapAnim = 0;
+  tawaStep = 'idle'; sfx('click'); pop('👏 Slap 3 times on counter to loosen layers!');
+}
+function slapPorotta() {
+  if (tawaStep === 'parotta1' || tawaStep === 'parotta2') {
+    pop('Cook both sides on tawa and move to counter first!'); return;
+  }
+  if (beatStep !== 'ready' || slapCount >= 3) {
+    if (beatStep === 'done') pop('Porotta is flaky & ready to plate!');
+    else pop('Cook a porotta on both sides first!');
+    return;
+  }
+  slapCount++; slapAnim = 0.45; sfx('slap');
+  if (slapCount >= 3) {
+    beatStep = 'done';
+    pop('🫓✨ Flaky & Ready to Plate!');
+  } else {
+    pop(`👏 Slap ${slapCount}/3!`);
+  }
+}
+function plateBeatenPorotta(targetIdx = selPlate) {
+  selPlate = targetIdx;
+  if (beatStep !== 'done') { pop('Slap the porotta 3 times first!'); return; }
+  if (plates[selPlate]) { pop(`Plate ${selPlate + 1} is full! Pick an empty plate.`); return; }
+  save.parotta--; store();
+  plates[selPlate] = { dish: 'parotta', meat: null, ghee: false, q: beatQ, perf: beatPerf, chut: -1 };
+  beatStep = 'idle'; slapCount = 0; sfx('click');
+  pop(`🫓 Flaky Parotta on Plate ${selPlate + 1}!`);
 }
 function addEgg() {
   if (tawaStep === 'idle') {
@@ -877,12 +937,12 @@ function plateFood(targetIdx = selPlate) {
     const perf = t >= 5.0 && t <= 7.6;
     plates[selPlate] = { dish: 'bull', meat: null, ghee: false, q, perf, chut: -1 };
     tawaStep = 'idle'; hasEgg = false; sfx('click');
-  } else if (tawaStep === 'parotta' && t >= 3.0) {
-    if (t > bl) { pop('Parotta burnt! Discard in Trash Bin.'); return; }
-    save.parotta--; store();
-    const perf = t >= 4.0 && t <= 7.0;
-    plates[selPlate] = { dish: 'parotta', meat: null, ghee: false, q: 100, perf, chut: -1 };
-    tawaStep = 'idle'; sfx('click'); pop(`🫓 Hot Parotta on Plate ${selPlate + 1}`);
+  } else if (tawaStep === 'parotta1') {
+    pop('Flip and cook side 2 first!');
+  } else if (tawaStep === 'parotta2') {
+    pop('Move porotta to counter and slap 3 times first!');
+  } else if (beatStep === 'done') {
+    plateBeatenPorotta(targetIdx);
   }
 }
 function pickSnack(type) {
@@ -907,6 +967,7 @@ function trashAll() {
   const bl = burnLimit();
   if (fryStep === 'cooking' && fryT > bl) { fryStep = 'idle'; fryType = null; sfx('click'); pop('🗑️ Burnt meat discarded'); }
   else if (tawaStep !== 'idle') { tawaStep = 'idle'; clearDosa(); hasEgg = hasGhee = false; tawaMeat = null; sfx('click'); pop('🗑️ Tawa cleared'); }
+  else if (beatStep !== 'idle') { beatStep = 'idle'; slapCount = 0; sfx('click'); pop('🗑️ Counter porotta discarded'); }
   else if (fryStep !== 'idle') { fryStep = 'idle'; fryType = null; sfx('click'); pop('🗑️ Fry pan cleared'); }
   else if (plates[selPlate]) { plates[selPlate] = null; sfx('click'); pop(`🗑️ Plate ${selPlate + 1} cleared`); }
   else pop('Nothing to trash!');
@@ -1009,16 +1070,28 @@ function handleClick(id) {
     const bl = burnLimit();
     if (fryStep === 'cooking' && fryT >= 4.2 && fryT <= bl && (!plates[idx] || ((plates[idx].dish === 'parotta' || plates[idx].dish === 'dosa' || plates[idx].dish === 'egg') && !plates[idx].meat))) {
       selectPlate(idx); useCookedFry(idx);
-    } else if (!plates[idx] && ((tawaStep === 'cook2' && t >= 1.5 && !flipAnim) || (tawaStep === 'bull' && t >= 3.5) || (tawaStep === 'parotta' && t >= 3.0))) {
+    } else if (!plates[idx] && ((tawaStep === 'cook2' && t >= 1.5 && !flipAnim) || (tawaStep === 'bull' && t >= 3.5))) {
       plateFood(idx);
+    } else if (!plates[idx] && beatStep === 'done') {
+      plateBeatenPorotta(idx);
     } else selectPlate(idx);
   }
-  else if (id === 'spatula') flipDosa();
+  else if (id === 'spatula') {
+    if (tawaStep === 'parotta1') flipParotta();
+    else flipDosa();
+  }
+  else if (id === 'beat') {
+    if (beatStep === 'ready') slapPorotta();
+    else if (beatStep === 'done') plateBeatenPorotta(selPlate);
+    else if (tawaStep === 'parotta2' && t >= 2.2 && !flipAnim) moveParottaToCounter();
+  }
   else if (id === 'tawa') {
     const bl = burnLimit();
     if (tawaStep === 'cook1' && t >= 1.5) flipDosa();
+    else if (tawaStep === 'parotta1' && t >= 2.2) flipParotta();
+    else if (tawaStep === 'parotta2' && t >= 2.2 && !flipAnim) moveParottaToCounter();
     else if ((tawaStep === 'cook1' || tawaStep === 'cook2') && !tawaMeat && fryStep === 'cooking' && fryT >= 4.2 && fryT <= bl) addFryToDosa();
-    else if ((tawaStep === 'cook2' && t >= 1.5) || (tawaStep === 'bull' && t >= 3.5) || (tawaStep === 'parotta' && t >= 3.0)) plateFood(selPlate);
+    else if ((tawaStep === 'cook2' && t >= 1.5) || (tawaStep === 'bull' && t >= 3.5)) plateFood(selPlate);
   }
 }
 
@@ -1162,12 +1235,15 @@ function updateUI() {
 
   // Cooking & Frying Meters
   const bl = burnLimit();
-  const cooking = tawaStep === 'cook1' || tawaStep === 'cook2' || tawaStep === 'bull' || tawaStep === 'parotta';
+  const cooking = tawaStep === 'cook1' || tawaStep === 'cook2' || tawaStep === 'bull' || tawaStep === 'parotta1' || tawaStep === 'parotta2';
   $('cookBar').hidden = !cooking;
   if (cooking) {
     $('needle').style.left = Math.min(98, (t / 10) * 100) + '%';
     const eggWait = hasEgg && tawaStep === 'cook1' && eggT < 1.5;
-    $('cookLabel').textContent = t > bl ? '🔥 TAWA BURNING!' : eggWait ? '🥚 Egg setting…' : t >= 5.0 && t <= 7.6 ? '✨ TAWA PERFECT!' : (tawaStep === 'parotta' ? (t >= 3.0 ? '✅ Parotta Warm!' : 'Warming Parotta…') : t >= 4.5 ? '✅ Ready to Flip / Plate!' : 'Undercooked…');
+    if (t > bl) $('cookLabel').textContent = '🔥 TAWA BURNING!';
+    else if (tawaStep === 'parotta1') $('cookLabel').textContent = t >= 2.2 ? '✅ First side done! Flip needed' : 'Uncooked side 1…';
+    else if (tawaStep === 'parotta2') $('cookLabel').textContent = t >= 2.2 ? '✅ Ready to beat on counter!' : 'Second side cooking…';
+    else $('cookLabel').textContent = eggWait ? '🥚 Egg setting…' : t >= 5.0 && t <= 7.6 ? '✨ TAWA PERFECT!' : t >= 4.5 ? '✅ Ready to Flip / Plate!' : 'Undercooked…';
   }
   $('fryBar').hidden = fryStep !== 'cooking';
   if (fryStep === 'cooking') {
@@ -1185,8 +1261,17 @@ function updateUI() {
     if (t >= 1.5) acts.push(['🔄 Flip Dosa', flipDosa, false]);
     if (!hasGhee) acts.push(['🧈 Add Ghee', addGhee, true]);
     if (!hasEgg) acts.push(['🥚 Add Egg', addEgg, true]);
-  } else if ((tawaStep === 'cook2' && t >= 1.5 && !flipAnim) || (tawaStep === 'bull' && t >= 3.5) || (tawaStep === 'parotta' && t >= 3.0)) {
+  } else if (tawaStep === 'parotta1') {
+    if (t >= 2.2) acts.push(['🔄 Flip Porotta', flipParotta, false]);
+  } else if (tawaStep === 'parotta2' && !flipAnim) {
+    if (t >= 2.2 && t <= bl) acts.push(['👏 Move to Counter', moveParottaToCounter, false]);
+  } else if ((tawaStep === 'cook2' && t >= 1.5 && !flipAnim) || (tawaStep === 'bull' && t >= 3.5)) {
     if (t <= bl) acts.push([`🍽️ To Plate ${selPlate + 1}`, () => plateFood(selPlate), false]);
+  }
+  if (beatStep === 'ready') {
+    acts.push([`👏 Slap ${slapCount + 1}`, slapPorotta, false]);
+  } else if (beatStep === 'done') {
+    acts.push([`🍽️ Plate Porotta`, () => plateBeatenPorotta(selPlate), false]);
   }
   if (fryStep === 'cooking' && fryT >= 4.2 && fryT <= bl) {
     acts.push([`🥘 Plate ${fryType === 'beef' ? '🥩' : '🍗'}`, () => useCookedFry(selPlate), false]);
@@ -1245,7 +1330,7 @@ function loop(now) {
   });
 
   const rate = save.up.stove ? 1.35 : 1, bl = burnLimit();
-  const cookingTawa = tawaStep === 'cook1' || tawaStep === 'cook2' || tawaStep === 'bull' || tawaStep === 'parotta';
+  const cookingTawa = tawaStep === 'cook1' || tawaStep === 'cook2' || tawaStep === 'bull' || tawaStep === 'parotta1' || tawaStep === 'parotta2';
   if (cookingTawa) {
     t += dt * rate;
     if (hasEgg && (tawaStep === 'cook1' || tawaStep === 'bull')) eggT += dt * rate;
@@ -1312,13 +1397,38 @@ function loop(now) {
   } else {
     spatula.position.set(-0.46, 0.09, 0.22); spatula.rotation.set(0, 0.35, 0);
     tawaDishGroup.scale.z = 1;
-    const readyLift = tawaStep === 'cook1' && t >= 4.5 && (!hasEgg || eggT >= 1.5);
-    tawaDishGroup.position.y = tawaStep === 'cook2' ? 0.086 : readyLift ? 0.091 : 0.083;
-    tawaDishGroup.rotation.x = tawaStep === 'cook2' ? Math.PI : readyLift ? -0.055 : 0;
+    const readyLift = (tawaStep === 'cook1' && t >= 4.5 && (!hasEgg || eggT >= 1.5)) || (tawaStep === 'parotta1' && t >= 2.2);
+    const flipped = tawaStep === 'cook2' || tawaStep === 'parotta2';
+    tawaDishGroup.position.y = flipped ? 0.086 : readyLift ? 0.091 : 0.083;
+    tawaDishGroup.rotation.x = flipped ? Math.PI : readyLift ? -0.055 : 0;
   }
 
-  tawaParotta.visible = tawaStep === 'parotta';
-  if (tawaParotta.visible) tawaParottaMat.color.copy(tone(t * 0.9));
+  tawaParotta.visible = tawaStep === 'parotta1' || tawaStep === 'parotta2';
+  if (tawaParotta.visible) tawaParottaMat.color.copy(tone(tawaStep === 'parotta2' ? Math.max(side1, t * 0.85) : t * 0.9));
+
+  // Counter Beating Porotta & 3D Slapping Hands
+  beatParotta.visible = beatStep === 'ready' || beatStep === 'done';
+  slapAnim = Math.max(0, slapAnim - dt);
+  if (beatParotta.visible) {
+    const bounce = slapAnim > 0 ? Math.sin((slapAnim / 0.45) * Math.PI) * 0.05 : 0;
+    beatParotta.position.y = 0.038 + bounce;
+    const fluff = 1 + slapCount * 0.12;
+    beatParotta.scale.set(1 + slapCount * 0.04, fluff, 1 + slapCount * 0.04);
+    if (beatParotta.userData.rings) {
+      beatParotta.userData.rings.forEach((rg, ri) => {
+        rg.position.y = 0.008 + ri * 0.004 + slapCount * (0.004 + ri * 0.003);
+        rg.rotation.y = slapCount * (ri % 2 ? 0.25 : -0.25);
+        rg.scale.setScalar(1 + slapCount * (0.03 + ri * 0.025));
+      });
+    }
+  }
+  slapLeft.visible = slapRight.visible = slapAnim > 0;
+  if (slapAnim > 0) {
+    const su = Math.sin((slapAnim / 0.45) * Math.PI);
+    slapLeft.position.set(-0.22 + su * 0.14, 0.15 - su * 0.06, 0);
+    slapRight.position.set(0.22 - su * 0.14, 0.15 - su * 0.06, 0);
+    slapLeft.rotation.z = -0.3 * su; slapRight.rotation.z = 0.3 * su;
+  }
 
   tawaMeatGroup.visible = !!tawaMeat && dosaMesh.visible;
   if (tawaMeat) tawaMeatPieces.forEach(p => { p.material = tawaMeat === 'beef' ? beefMat : chickenMat; });

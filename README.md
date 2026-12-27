@@ -27,7 +27,7 @@ bash build.sh
 - **Tea & Snacks (Left)**: Click the **Tea Kettle** to pour frothy chai, or click **Uzhunnu Vada**, **Bonda**, or **Mulaku Bajji** to place a snack on the selected empty plate.
 - **Dosa & Parotta (Center)**:
   - **Dosa**: Click **Batter Bowl** → drag/swirl on **Tawa** (or click **🌀 Swirl Dosa**) → optionally add **Ghee** or **Egg** → flip when Green/Gold → plate on an empty plate.
-  - **Parotta**: Click the **Parotta Stack** to warm a parotta on the tawa, then plate it once ready.
+  - **Parotta**: Click the **Parotta Stack** to cook side 1 on the tawa → click **🔄 Flip Porotta** to cook side 2 → click **👏 Move to Counter** → slap it 3 times (**👏 Slap 1**, **Slap 2**, **Slap 3**) to fluff its layers → click **🍽️ Plate Porotta**.
 - **Beef & Chicken Fry (Center-Right)**: Click **Raw Beef** or **Raw Chicken** to fry in the kadai pan. Once Green/Gold, plate it directly, add it to a **Parotta** plate, or add it to a cooking **Dosa**.
 - **Egg Bullseye, Chutneys & Multiple Plates (Right)**: Click **Eggs** when the tawa is empty for a Bullseye. Add **Coconut**, **Tomato**, or **Chammanthi Podi** to any filled plate (optional when an order says *opt*). Switch between the **3 plates** (`🍽️1 / 🍽️2 / 🍽️3`) and use the open **Trash Bin** to discard burnt or unwanted food.
 - **Customers, Chat & Milestones**: Click a **Customer** (or their **Order Card**) to serve matching tea or plated food. Toggle English subtitles with **💬 EN / ML**, track **🏆 Milestones**, and buy upgrades in **🛒 Shop**.
