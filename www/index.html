@@ -341,10 +341,9 @@ const parottaMat = new T.MeshStandardMaterial({ map: porottaTex, roughness: 0.48
 function makePorottaMesh(rad, matRef, p) {
   const pg = new T.Group();
   const l0 = cyl(rad, rad * 0.97, 0.007, matRef, 0, 0, 0, pg, 24);
-  const l1 = cyl(rad * 0.88, rad * 0.85, 0.005, matRef, 0.003, 0.005, -0.002, pg, 22);
-  const l2 = cyl(rad * 0.68, rad * 0.64, 0.004, matRef, -0.003, 0.009, 0.002, pg, 20);
-  const rim = addMesh(new T.TorusGeometry(rad * 0.92, rad * 0.032, 6, 24), matRef, 0, 0.003, 0, pg); rim.rotation.x = Math.PI / 2;
-  pg.userData.layers = [l0, l1, l2, rim];
+  const l1 = cyl(rad * 0.9, rad * 0.88, 0.005, matRef, 0.003, 0.005, -0.002, pg, 22);
+  const l2 = cyl(rad * 0.74, rad * 0.7, 0.004, matRef, -0.003, 0.009, 0.002, pg, 20);
+  pg.userData.layers = [l0, l1, l2];
   p.add(pg); return pg;
 }
 const parottaGroup = new T.Group(); parottaGroup.position.set(-0.72, 0.9, 0.24); S.add(parottaGroup);
@@ -379,7 +378,7 @@ const spatula = new T.Group();
 box(0.11, 0.004, 0.14, steel, 0, 0, 0, spatula);
 box(0.02, 0.005, 0.12, steel, 0, 0.012, 0.12, spatula).rotation.x = -0.22;
 box(0.026, 0.02, 0.16, wood, 0, 0.032, 0.24, spatula).rotation.x = -0.22;
-spatula.position.set(-0.46, 0.09, 0.22); spatula.rotation.y = 0.35;
+spatula.position.set(0.36, 0.09, 0.24); spatula.rotation.y = -0.35;
 tawaGroup.add(spatula);
 tagObj(spatula, 'spatula', '🍳 Spatula (Flip Dosa)');
 
@@ -395,8 +394,8 @@ const beatParottaMat = parottaMat.clone();
 const beatParotta = makePorottaMesh(0.15, beatParottaMat, beatBoard);
 beatParotta.position.set(0, 0.038, 0); beatParotta.visible = false;
 const handMat = mat(0xa86e48, 0.05, 0.65);
-const slapLeft = box(0.08, 0.024, 0.12, handMat, -0.24, 0.14, 0, beatBoard);
-const slapRight = box(0.08, 0.024, 0.12, handMat, 0.24, 0.14, 0, beatBoard);
+const slapLeft = box(0.026, 0.08, 0.11, handMat, -0.22, 0.08, 0, beatBoard);
+const slapRight = box(0.026, 0.08, 0.11, handMat, 0.22, 0.08, 0, beatBoard);
 slapLeft.visible = slapRight.visible = false;
 tagObj(beatBoard, 'beat', '👏 Porotta Beating Spot (Slap 3x)');
 
@@ -1385,8 +1384,8 @@ function loop(now) {
     const u = 1 - (flipAnim / 0.65);
     if (u < 0.28) {
       const p0 = u / 0.28;
-      spatula.position.set(-0.46 + p0 * 0.46, 0.088, 0.22 - p0 * 0.08);
-      spatula.rotation.set(-p0 * 0.08, 0.35 * (1 - p0), 0);
+      spatula.position.set(0.36 - p0 * 0.36, 0.088, 0.24 - p0 * 0.1);
+      spatula.rotation.set(-p0 * 0.08, -0.35 * (1 - p0), 0);
       tawaDishGroup.position.y = 0.083 + p0 * 0.025;
       tawaDishGroup.rotation.x = -p0 * 0.16;
       tawaDishGroup.scale.z = 1;
@@ -1399,14 +1398,14 @@ function loop(now) {
       tawaDishGroup.scale.z = 1 - 0.26 * Math.sin(p1 * Math.PI);
     } else {
       const p2 = (u - 0.78) / 0.22;
-      spatula.position.set(-p2 * 0.46, 0.09, 0.08 + p2 * 0.14);
-      spatula.rotation.set(-0.15 * (1 - p2), p2 * 0.35, 0);
+      spatula.position.set(p2 * 0.36, 0.09, 0.08 + p2 * 0.16);
+      spatula.rotation.set(-0.15 * (1 - p2), -p2 * 0.35, 0);
       tawaDishGroup.position.y = 0.086;
       tawaDishGroup.rotation.x = Math.PI;
       tawaDishGroup.scale.z = 1;
     }
   } else {
-    spatula.position.set(-0.46, 0.09, 0.22); spatula.rotation.set(0, 0.35, 0);
+    spatula.position.set(0.36, 0.09, 0.24); spatula.rotation.set(0, -0.35, 0);
     tawaDishGroup.scale.z = 1;
     const readyLift = (tawaStep === 'cook1' && t >= 4.5 && (!hasEgg || eggT >= 1.5)) || (tawaStep === 'parotta1' && t >= 2.2);
     const flipped = tawaStep === 'cook2' || tawaStep === 'parotta2';
@@ -1425,28 +1424,32 @@ function loop(now) {
     tawaParottaMat.color.copy(useCookedTex ? new T.Color(0xfff2dc).lerp(new T.Color(0xc47b2b), Math.min(1, pv / 6.5)).lerp(new T.Color(0x3a1806), Math.max(0, Math.min(1, (pv - bl) / 2.5))) : tone(pv));
   }
 
-  // Counter Beating Porotta & 3D Slapping Hands
+  // Counter Beating Porotta (Authentic Kerala Adi Porotta Clap Animation)
   beatParotta.visible = beatStep === 'ready' || beatStep === 'done';
   slapAnim = Math.max(0, slapAnim - dt);
   if (beatParotta.visible) {
-    const bounce = slapAnim > 0 ? Math.sin((slapAnim / 0.45) * Math.PI) * 0.04 : 0;
-    beatParotta.position.y = 0.036 + bounce;
-    beatParotta.scale.set(1 + slapCount * 0.035, 1 + slapCount * 0.05, 1 + slapCount * 0.035);
+    const clap = slapAnim > 0 ? Math.sin((slapAnim / 0.45) * Math.PI) : 0;
+    beatParotta.position.y = 0.036 + clap * 0.025;
+    beatParotta.scale.set(
+      (1 + slapCount * 0.03) * (1 - clap * 0.22),
+      (1 + slapCount * 0.06) * (1 + clap * 0.35),
+      (1 + slapCount * 0.03) * (1 - clap * 0.08)
+    );
     if (beatParotta.userData.layers) {
       beatParotta.userData.layers.forEach((ly, li) => {
-        ly.position.y = li * 0.004 + slapCount * (li * 0.0028);
-        ly.position.x = (li % 2 ? 1 : -1) * slapCount * 0.004;
-        ly.rotation.y = slapCount * (li % 2 ? 0.14 : -0.14);
-        ly.rotation.z = slapCount * (li % 2 ? 0.025 : -0.025);
+        ly.position.y = li * 0.004 + slapCount * (li * 0.0025);
+        ly.position.x = (li % 2 ? 1 : -1) * slapCount * 0.005;
+        ly.position.z = (li === 2 ? 1 : -0.5) * slapCount * 0.003;
+        ly.rotation.y = slapCount * (li % 2 ? 0.2 : -0.2);
       });
     }
   }
   slapLeft.visible = slapRight.visible = slapAnim > 0;
   if (slapAnim > 0) {
     const su = Math.sin((slapAnim / 0.45) * Math.PI);
-    slapLeft.position.set(-0.22 + su * 0.14, 0.15 - su * 0.06, 0);
-    slapRight.position.set(0.22 - su * 0.14, 0.15 - su * 0.06, 0);
-    slapLeft.rotation.z = -0.3 * su; slapRight.rotation.z = 0.3 * su;
+    slapLeft.position.set(-0.22 + su * 0.12, 0.085 + su * 0.02, 0);
+    slapRight.position.set(0.22 - su * 0.12, 0.085 + su * 0.02, 0);
+    slapLeft.rotation.z = -0.18 * su; slapRight.rotation.z = 0.18 * su;
   }
 
   tawaMeatGroup.visible = !!tawaMeat && dosaMesh.visible;
@@ -1523,8 +1526,8 @@ function loop(now) {
       if (pParotta.userData.layers) {
         pParotta.userData.layers.forEach((ly, li) => {
           ly.position.y = li * 0.006;
-          ly.position.x = (li % 2 ? 1 : -1) * 0.006;
-          ly.rotation.z = li % 2 ? 0.04 : -0.04;
+          ly.position.x = (li % 2 ? 1 : -1) * 0.005;
+          ly.rotation.y = li % 2 ? 0.2 : -0.2;
         });
       }
     }
