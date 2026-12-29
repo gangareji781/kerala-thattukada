@@ -95,17 +95,25 @@ serveCustomer(1);
 ok(save.money > m1 && save.milestones.parotta === 1, 'parotta + beef fry served & parotta milestone unlocked');
 later();
 
-// 3. Mulaku Bajji + Chai (Optional Chutney)
-custs[0] = { name: 'Vishnu', dish: 'bajji', meat: null, chut: 0, chutOpt: true, ghee: false, wantTea: true, teaServed: false, foodServed: false, wait: 0, maxWait: 70, bounce: 0, mood: 'smile', chat: CHAT_LINES.wait[3], chatT: 0 };
+// 3. 3-Variety Snack Plate (Vada + Bonda + Mulaku Bajji) + Red Mulaku Chammanthi + Chai
+custs[0] = { name: 'Vishnu', dish: 'snack', snacks: ['vada', 'bonda', 'bajji'], meat: null, chut: 0, chutOpt: true, wantMulakuChut: true, mulakuAsked: false, ghee: false, wantTea: true, teaServed: false, foodServed: false, wait: 0, maxWait: 70, bounce: 0, mood: 'smile', chat: CHAT_LINES.wait[3], chatT: 0 };
 selectPlate(2);
-const bj0 = save.bajji;
+const bj0 = save.bajji, vd0 = save.vada, bn0 = save.bonda;
+pickSnack('vada');
+pickSnack('bonda');
 pickSnack('bajji');
-ok(plates[2] && plates[2].dish === 'bajji' && save.bajji === bj0 - 1, 'mulaku bajji plated on Plate 3');
+ok(plates[2] && plates[2].dish === 'snack' && plates[2].snacks.length === 3 && save.vada === vd0 - 1 && save.bonda === bn0 - 1 && save.bajji === bj0 - 1, '3 variety snacks added to Plate 3');
+pickSnack('vada');
+ok(plates[2].snacks.length === 3 && save.vada === vd0 - 1, '4th snack rejected without deducting stock');
+askMulakuChammanthi();
+ok(custs[0].mulakuAsked === true, 'customer asked about mulaku chammanthi');
+pourMulakuChammanthi();
+ok(plates[2].mulakuChut === true, 'red mulaku chammanthi poured on top of mulaku bajji');
 pourTea();
 serveCustomer(0);
 ok(custs[0].teaServed && !teaReady, 'tea served to customer');
 serveCustomer(0);
-ok(plates[2] === null && save.milestones.bajjiChai === 1, 'mulaku bajji served & bajjiChai milestone unlocked');
+ok(plates[2] === null && save.milestones.bajjiChai === 1, '3-snack plate with red chammanthi served & bajjiChai milestone unlocked');
 later();
 
 // 4. Camera left/right movement
